@@ -2,16 +2,69 @@
 {% block title %}Kushal Patel · Developer portfolio{% endblock %}
 {% block content %}
 <div class="portfolio">
-  <nav class="section-nav" aria-label="Portfolio sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a></nav>
   <section class="portfolio-hero" id="about"><p class="eyebrow">NJIT student · Developer</p><h1>Kushal Patel</h1><p class="portfolio-lead">Building useful applications.<br>Making the evidence visible.</p><p>My provisional career direction is AI Application / Product Engineering. I’m exploring how web applications, grounded AI answers, and careful testing fit together.</p><a class="button" href="#projects">Explore my work</a> <a class="text-link" href="https://github.com/kushalpatel71">GitHub profile ↗</a></section>
+  <nav class="section-nav" aria-labelledby="portfolio-nav-label">
+    <span id="portfolio-nav-label">On this page</span>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#research">Research</a>
+    <a href="#contact">Contact</a>
+  </nav>
   <section id="projects" class="portfolio-section"><p class="eyebrow">Selected work</p><h2>Projects you can inspect</h2>
     <div class="project-grid">
-      <article class="project-card"><span class="status-label">Implemented · course project</span><h3>Car Builders Place</h3><p>A FastAPI website for exploring illustrative automotive builds, with member accounts and server-enforced admin access.</p><ul><li>Jinja templates and responsive HTML/CSS.</li><li>SQLite persistence, Argon2 passwords, signed sessions, CSRF and server-side logout.</li><li>Direct permission checks and Chromium journeys.</li></ul><p>My recorded choices and observations are in SPEC and LEARNING. Implementation and testing used AI assistance; the repository shows the work and its limits.</p><a href="/">Explore car website</a> · <a href="https://github.com/kushalpatel71/my-app-studio/blob/main/SPEC.md">Case-study evidence</a> · <a href="https://github.com/kushalpatel71/my-app-studio/pull/6">Roles PR</a></article>
-      <article class="project-card featured-project"><span class="status-label">Implemented · live RAG demo</span><h3>Car Builds Knowledge Assistant</h3><p>Five original project guides become versioned evidence for a semantic search and generation workflow. Source passages remain inspectable.</p><ul><li>Persistent Chroma vectors and CPU MiniLM embeddings.</li><li>SQLite keyword comparison and versioned provenance.</li><li>Server-side Gemini integration; explicit failure states.</li></ul><a href="/portfolio/projects/rag">Read RAG case study</a> · <a href="/rag">Open assistant</a></article>
-      <article class="project-card"><span class="status-label">Verified Plan review · private team project</span><h3>Group Content System</h3><p>A team study-guide publishing project. My verified contribution is Plan review and coordination: I confirmed responsibility for the reader interface, editorial approval workflow, documentation and integration, and supported comparing a simple keyword baseline before assuming graph complexity is worthwhile.</p><p>These are documented planning and review contributions, with AI assistance disclosed in the team record. No implemented group feature or hosted group demo is claimed. The team repository remains private and was not changed by this Build.</p><a href="https://github.com/kushalpatel71/my-app-studio/blob/main/docs/review1/README.md#verified-group-planning-contribution">Read the contribution summary</a></article>
+      <article class="project-card">
+        <h3>Car Builders Place</h3>
+        <p>A FastAPI website for exploring illustrative automotive builds, with responsive Jinja pages, member accounts and server-enforced admin access.</p>
+        <p><strong>My contribution.</strong> I chose the showcase direction, defined the account and permission requirements, and checked the browser workflows. AI assisted with implementation and tests.</p>
+        <p><strong>Result.</strong> Visitors can explore sample builds. Members can use their dashboard, and admin access is enforced on the server.</p>
+        <p class="project-links">
+          <a href="/">Explore the car website</a>
+          <a href="https://github.com/kushalpatel71/my-app-studio/blob/main/SPEC.md">Read the project checks</a>
+          <a href="https://github.com/kushalpatel71/my-app-studio/pull/6">Review the roles PR</a>
+        </p>
+      </article>
+      <article class="project-card featured-project">
+        <h3>Car Builds Knowledge Assistant</h3>
+        <p>A public assistant that turns five approved guides into inspectable sources for questions about the car site.</p>
+        <p><strong>My contribution.</strong> I chose the topic and defined the project scope and evidence requirements. AI assisted with the guides, implementation and testing.</p>
+        <p><strong>Result.</strong> A live navigation answer linked to its source. A measured-horsepower question returned insufficient evidence.</p>
+        <p class="project-links">
+          <a href="/portfolio/projects/rag">Read RAG case study</a>
+          <a href="/rag">Open assistant</a>
+          <a href="https://github.com/kushalpatel71/my-app-studio/blob/5324e40226cfdd1ccdbc6f9dd5686991418bcd7a/docs/review1/README.md#exact-questions-and-technical-baseline">See the hosted answers</a>
+        </p>
+      </article>
+      <article class="project-card">
+        <h3>Group Content System</h3>
+        <p>Physics Study Guide publishes worked examples with source passages and calculation assumptions after independent editorial review.</p>
+        <p><strong>My contribution.</strong> I led the public reader and editorial workflow implementation with AI assistance, integrated the release and submitted the source-checked guide for independent review.</p>
+        <p><strong>Result.</strong> The published free-fall guide shows the calculation, its assumptions and its sources. The guide covers one classroom example.</p>
+        <p class="project-links">
+          <a href="https://physics.192.81.212.73.sslip.io/">Open group demo</a>
+          <a href="https://physics.192.81.212.73.sslip.io/guides/8">Read the published guide</a>
+          <a href="https://github.com/kushalpatel71/my-app-studio/blob/5324e40226cfdd1ccdbc6f9dd5686991418bcd7a/docs/review1/README.md#case-study--group-content-system">Read the contribution record</a>
+        </p>
+      </article>
     </div>
   </section>
-  <section id="skills" class="portfolio-section"><p class="eyebrow">Evidence-supported foundations</p><h2>Skills in context</h2><div class="skills-grid"><article><h3>Application development</h3><p>Python, FastAPI, Jinja, HTML and CSS in the <a href="https://github.com/kushalpatel71/my-app-studio">application repository</a>.</p></article><article><h3>Access and persistence</h3><p>SQLite, authenticated sessions and current-role authorization in <a href="https://github.com/kushalpatel71/my-app-studio/pull/4">accounts</a> and <a href="https://github.com/kushalpatel71/my-app-studio/pull/6">roles</a>.</p></article><article><h3>Testing and delivery</h3><p>pytest, Playwright and reviewable GitHub changes. See the <a href="https://github.com/kushalpatel71/my-app-studio/actions">actual CI history</a>; passing tests support their specific cases.</p></article></div></section>
+  <section id="skills" class="portfolio-section">
+    <h2>Skills in context</h2>
+    <div class="skills-grid">
+      <article>
+        <h3>Application development</h3>
+        <p>Python, FastAPI, Jinja, HTML and CSS in the <a href="https://github.com/kushalpatel71/my-app-studio">application repository</a>.</p>
+      </article>
+      <article>
+        <h3>Access and persistence</h3>
+        <p>SQLite, authenticated sessions and current-role authorization in <a href="https://github.com/kushalpatel71/my-app-studio/pull/4">accounts</a> and <a href="https://github.com/kushalpatel71/my-app-studio/pull/6">roles</a>.</p>
+      </article>
+      <article>
+        <h3>Automated testing</h3>
+        <p>Verify citation and error handling in <a href="https://github.com/kushalpatel71/my-app-studio/blob/637f13a768ecc318d312ddc9d83ee1e90976fd54/tests/test_rag_release.py">pytest checks</a>, user journeys in <a href="https://github.com/kushalpatel71/my-app-studio/blob/637f13a768ecc318d312ddc9d83ee1e90976fd54/tests/browser/test_browser.py">Playwright checks</a>, and the results in <a href="https://github.com/kushalpatel71/my-app-studio/actions/runs/45690743388">GitHub CI</a>.</p>
+      </article>
+    </div>
+  </section>
   <section id="research" class="portfolio-section"><p class="eyebrow">Career research → design decision</p><h2>Show the work behind the claim</h2><p>Review 1 compared AI product work with Forward Deployed Engineering. GovWell’s emphasis on grounded AI features motivated the assistant’s retrieval traces and evaluation. Palantir’s application-delivery responsibilities motivated inspectable decisions and project evidence. These are research-based directions, not claimed professional experience.</p><p>This evidence-first layout puts implemented work and limitations ahead of biography. Its benefit to recruiters remains a hypothesis until a real reader tests it.</p><a href="https://github.com/kushalpatel71/my-app-studio/blob/main/docs/review1/README.md">Read the employer research and evolving project record</a></section>
   <section id="contact" class="portfolio-section"><p class="eyebrow">Connect</p><h2>Follow the work</h2><p><a href="https://github.com/kushalpatel71">Kushal Patel on GitHub ↗</a></p><p>For public project questions, <a href="https://github.com/kushalpatel71/my-app-studio/issues/new">start a conversation through a GitHub issue</a>. Keep personal details out of public issues. LinkedIn and résumé links are omitted until verified and supplied.</p></section>
 </div>

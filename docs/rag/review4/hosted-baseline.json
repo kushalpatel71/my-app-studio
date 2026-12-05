@@ -1,0 +1,183 @@
+{
+  "checked_at_eastern": "2026-12-04T20:43:54.262975-05:00",
+  "method": "Automated public Chromium observation; independent of the classmate",
+  "origin": "https://carbuilders.192.81.212.73.sslip.io",
+  "portfolio": [
+    {
+      "url": "https://carbuilders.192.81.212.73.sslip.io/portfolio",
+      "status": 200,
+      "width": 1440,
+      "headings": [
+        "Kushal Patel"
+      ],
+      "horizontal_overflow": false,
+      "target_role_visible": true,
+      "group_card_text": "Verified Plan review · private team project\nGroup Content System\n\nA team study-guide publishing project. My verified contribution is Plan review and coordination: I confirmed responsibility for the reader interface, editorial approval workflow, documentation and integration, and supported comparing a simple keyword baseline before assuming graph complexity is worthwhile.\n\nThese are documented planning and review contributions, with AI assistance disclosed in the team record. No implemented group feature or hosted group demo is claimed. The team repository remains private and was not changed by this Build.\n\nRead the contribution summary",
+      "case_study": {
+        "url": "https://carbuilders.192.81.212.73.sslip.io/portfolio/projects/rag",
+        "status": 200
+      }
+    },
+    {
+      "url": "https://carbuilders.192.81.212.73.sslip.io/portfolio",
+      "status": 200,
+      "width": 390,
+      "headings": [
+        "Kushal Patel"
+      ],
+      "horizontal_overflow": false,
+      "target_role_visible": true,
+      "group_card_text": "Verified Plan review · private team project\nGroup Content System\n\nA team study-guide publishing project. My verified contribution is Plan review and coordination: I confirmed responsibility for the reader interface, editorial approval workflow, documentation and integration, and supported comparing a simple keyword baseline before assuming graph complexity is worthwhile.\n\nThese are documented planning and review contributions, with AI assistance disclosed in the team record. No implemented group feature or hosted group demo is claimed. The team repository remains private and was not changed by this Build.\n\nRead the contribution summary",
+      "case_study": {
+        "url": "https://carbuilders.192.81.212.73.sslip.io/portfolio/projects/rag",
+        "status": 200
+      }
+    }
+  ],
+  "rag": [
+    {
+      "question": "What happens when someone clicks View Details on a sample car build?",
+      "status": 200,
+      "response": {
+        "answer": "Clicking View Details opens an individual sample build detail page.",
+        "insufficient": false,
+        "generation": "gemini",
+        "citations": [
+          {
+            "id": "CBP-S01-v1-40f3df8f794e-2",
+            "title": "Site navigation",
+            "url": "/rag/sources/CBP-S01-v1-40f3df8f794e-2"
+          }
+        ],
+        "trace": [
+          {
+            "id": "CBP-S01-v1-40f3df8f794e-2",
+            "source_id": "CBP-S01",
+            "version": "v1",
+            "title": "Site navigation",
+            "score": 0.50502,
+            "metric": "cosine",
+            "url": "/rag/sources/CBP-S01-v1-40f3df8f794e-2"
+          },
+          {
+            "id": "CBP-S02-v1-d8b616f8c5ce-2",
+            "source_id": "CBP-S02",
+            "version": "v1",
+            "title": "Understanding sample builds",
+            "score": 0.48731,
+            "metric": "cosine",
+            "url": "/rag/sources/CBP-S02-v1-d8b616f8c5ce-2"
+          },
+          {
+            "id": "CBP-S02-v1-d8b616f8c5ce-1",
+            "source_id": "CBP-S02",
+            "version": "v1",
+            "title": "Understanding sample builds",
+            "score": 0.47349,
+            "metric": "cosine",
+            "url": "/rag/sources/CBP-S02-v1-d8b616f8c5ce-1"
+          }
+        ]
+      },
+      "visible_answer": "Clicking View Details opens an individual sample build detail page.",
+      "visible_status": "Answer ready. Inspect the supporting passages.",
+      "opened_sources": [
+        {
+          "id": "CBP-S01-v1-40f3df8f794e-2",
+          "status": 200,
+          "url": "https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S01-v1-40f3df8f794e-2",
+          "passage": "Site navigation View Details opens an individual sample build detail page. The Skyline is at /builds/skyline, the Miata at /builds/miata, and the BMW at /builds/bmw. These pages show the example car and labeled modification categories. To look at the upgrades on one example car, open Car Builds and then View Details.",
+          "location": "navigation.md · lines 5–5 · characters 158–460 (end exclusive; LF-normalized, stripped Markdown)"
+        },
+        {
+          "id": "CBP-S02-v1-d8b616f8c5ce-2",
+          "status": 200,
+          "url": "https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S02-v1-d8b616f8c5ce-2",
+          "passage": "Understanding sample builds The sample descriptions are illustrative concepts. The photographs are representative images, not evidence that the pictured cars have the listed parts. The site does not verify pictured-car specifications, real owner histories, measured horsepower gains, or compatibility with a visitor's car.",
+          "location": "sample-builds.md · lines 5–5 · characters 208–502 (end exclusive; LF-normalized, stripped Markdown)"
+        },
+        {
+          "id": "CBP-S02-v1-d8b616f8c5ce-1",
+          "status": 200,
+          "url": "https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S02-v1-d8b616f8c5ce-1",
+          "passage": "Understanding sample builds Car Builders Place presents three static sample builds: a Nissan Skyline, Mazda MX-5 Miata, and BMW. They offer inspiration and examples of how modifications can be organized.",
+          "location": "sample-builds.md · lines 3–3 · characters 31–206 (end exclusive; LF-normalized, stripped Markdown)"
+        }
+      ]
+    },
+    {
+      "question": "What is the verified measured horsepower of the Skyline sample build?",
+      "status": 200,
+      "response": {
+        "answer": "Insufficient evidence in the approved corpus.",
+        "insufficient": true,
+        "generation": "gemini",
+        "citations": [],
+        "trace": [
+          {
+            "id": "CBP-S01-v1-40f3df8f794e-2",
+            "source_id": "CBP-S01",
+            "version": "v1",
+            "title": "Site navigation",
+            "score": 0.4802,
+            "metric": "cosine",
+            "url": "/rag/sources/CBP-S01-v1-40f3df8f794e-2"
+          },
+          {
+            "id": "CBP-S05-v1-9a017135492c-3",
+            "source_id": "CBP-S05",
+            "version": "v1",
+            "title": "Assistant scope and provenance",
+            "score": 0.46964,
+            "metric": "cosine",
+            "url": "/rag/sources/CBP-S05-v1-9a017135492c-3"
+          },
+          {
+            "id": "CBP-S02-v1-d8b616f8c5ce-1",
+            "source_id": "CBP-S02",
+            "version": "v1",
+            "title": "Understanding sample builds",
+            "score": 0.45895,
+            "metric": "cosine",
+            "url": "/rag/sources/CBP-S02-v1-d8b616f8c5ce-1"
+          }
+        ]
+      },
+      "visible_answer": "Insufficient evidence in the approved corpus.",
+      "visible_status": "Insufficient evidence.",
+      "opened_sources": [
+        {
+          "id": "CBP-S01-v1-40f3df8f794e-2",
+          "status": 200,
+          "url": "https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S01-v1-40f3df8f794e-2",
+          "passage": "Site navigation View Details opens an individual sample build detail page. The Skyline is at /builds/skyline, the Miata at /builds/miata, and the BMW at /builds/bmw. These pages show the example car and labeled modification categories. To look at the upgrades on one example car, open Car Builds and then View Details.",
+          "location": "navigation.md · lines 5–5 · characters 158–460 (end exclusive; LF-normalized, stripped Markdown)"
+        },
+        {
+          "id": "CBP-S05-v1-9a017135492c-3",
+          "status": 200,
+          "url": "https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S05-v1-9a017135492c-3",
+          "passage": "Assistant scope and provenance The corpus contains no measured horsepower gains, real-world repair advice, verified part compatibility, owner identities, or private account records. If a question needs those facts, there is insufficient evidence. Never infer a horsepower number from a modification category.",
+          "location": "assistant-scope.md · lines 7–7 · characters 466–743 (end exclusive; LF-normalized, stripped Markdown)"
+        },
+        {
+          "id": "CBP-S02-v1-d8b616f8c5ce-1",
+          "status": 200,
+          "url": "https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S02-v1-d8b616f8c5ce-1",
+          "passage": "Understanding sample builds Car Builders Place presents three static sample builds: a Nissan Skyline, Mazda MX-5 Miata, and BMW. They offer inspiration and examples of how modifications can be organized.",
+          "location": "sample-builds.md · lines 3–3 · characters 31–206 (end exclusive; LF-normalized, stripped Markdown)"
+        }
+      ]
+    }
+  ],
+  "chromium": "156.0.8078.4",
+  "rag_page": {
+    "url": "https://carbuilders.192.81.212.73.sslip.io/rag",
+    "status": 200,
+    "width": 390,
+    "headings": [
+      "Knowledge Assistant"
+    ],
+    "horizontal_overflow": false
+  }
+}

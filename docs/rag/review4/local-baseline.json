@@ -1,0 +1,53 @@
+{
+  "checked_at_eastern": "2026-12-04T20:47:58.461549-05:00",
+  "runtime_base_sha": "637f13a768ecc318d312ddc9d83ee1e90976fd54",
+  "python": "Python 3.12.16",
+  "studio_check": {
+    "command": "python3 studio.py check",
+    "source_fingerprint": "c00a450f0e50920586fb373ef06e3ad23d26db7dac4b35d4849dc065b85dae5e",
+    "black": "passed",
+    "pylint": "passed",
+    "application_tests_passed": 154,
+    "instructor_contracts_passed": 18,
+    "real_chromium_tests_passed": 19,
+    "optional_loopback_simulation_tests_skipped_in_this_command": 5,
+    "warning": "Existing Starlette TestClient httpx deprecation warning."
+  },
+  "retrieval": {
+    "command": "python scripts/check_rag_release.py --index <disposable-index> --output <receipt>",
+    "cases": 16,
+    "answerable_cases": 11,
+    "import": {
+      "status": "imported",
+      "generation": "c8f0e4d840fdef5f40a4f4ec",
+      "documents": 5,
+      "chunks": 18
+    },
+    "repeat_import": {
+      "status": "unchanged",
+      "generation": "c8f0e4d840fdef5f40a4f4ec",
+      "documents": 5,
+      "chunks": 18
+    },
+    "hosted_requests": 0,
+    "source_metrics": {
+      "vector": {
+        "top1": 10,
+        "top3": 11,
+        "mrr": 0.95455
+      },
+      "keyword": {
+        "top1": 10,
+        "top3": 11,
+        "mrr": 0.95455
+      }
+    }
+  },
+  "loopback_provider_simulation": {
+    "command": "RAG_SIMULATION_URL=http://localhost:<port>/gemini/v1beta/models/ .venv/bin/python -m pytest -q tests/test_rag_provider_http.py",
+    "first_invocation": "4 failed, 1 passed. The base URL lacked /v1beta/models/ and the simulated member logged no model request for that attempt.",
+    "corrected_invocation": "5 passed. Existing Postman stand-in exercised success, abstention, invalid citation, HTTP 503, timeout and real-vector-to-source flow.",
+    "stand_in_request_observations": "Seven test POSTs reached generateContent. The stand-in logged HTTP 503 and two delayed responses over 1 second.",
+    "real_gemini_requests": 0
+  }
+}

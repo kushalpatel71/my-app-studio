@@ -3,6 +3,7 @@
 import pytest
 
 from app import database
+from app.features import review2
 from app.rag_generation import GenerationError, generate, validate_answer
 from app.rag_store import CorpusError, approved_sources
 
@@ -113,6 +114,64 @@ def test_unknown_citations_rejected_and_abstention_normalized():
         evidence,
     )
     assert answer["answer"] == "Insufficient evidence in the approved corpus."
+
+
+@pytest.mark.parametrize(
+    "case",
+    ["supporting", "different-scope", "below-threshold", "absent", "other-question"],
+)
+def test_horsepower_scope_requires_supporting_passage(client, monkeypatch, case):
+    scope = next(s for s in approved_sources() if s["id"] == "CBP-S05")
+    paragraphs = scope["text"].split("\n\n")
+    text = next(p for p in paragraphs if p.startswith("The corpus contains"))
+    if case == "different-scope":
+        text = paragraphs[1]
+    scope_id = f'{scope["id"]}-{scope["version"]}-{scope["sha256"][:12]}-3'
+    scope_hit = {
+        "id": scope_id,
+        "source_id": scope["id"],
+        "version": scope["version"],
+        "title": scope["title"],
+        "text": f'{scope["title"]}\n{text}',
+        "url": "/rag/sources/" + scope_id,
+        "score": 0.25 if case == "below-threshold" else 0.47,
+        "metric": "cosine",
+    }
+    # Enough context to reach generation even when the scope passage is absent or weak.
+    navigation = dict(
+        scope_hit,
+        id="CBP-S01-v1-40f3df8f794e-2",
+        source_id="CBP-S01",
+        title="Site navigation",
+        text="Site navigation\nView Details opens an individual sample build detail page.",
+        url="/rag/sources/CBP-S01-v1-40f3df8f794e-2",
+        score=0.48,
+    )
+    passages = [navigation] if case == "absent" else [navigation, scope_hit]
+    monkeypatch.setattr(client.app.state.rag_store, "retrieve", lambda _: passages)
+    monkeypatch.setattr(
+        review2,
+        "generate",
+        lambda *_: {
+            "answer": "Insufficient evidence in the approved corpus.",
+            "insufficient": True,
+            "citations": [],
+        },
+    )
+    question = (
+        "Can this part fit my car?"
+        if case == "other-question"
+        else "What is the build's verified horsepower?"
+    )
+    response = client.post("/api/rag/ask", json={"question": question})
+    assert response.status_code == 200
+    data = response.json()
+    assert data["generation"] == "gemini" and data["insufficient"] is True
+    assert data["citations"] == []
+    if case == "supporting":
+        assert data["horsepower_scope_passage_id"] == scope_id
+    else:
+        assert "horsepower_scope_passage_id" not in data
 
 
 def test_missing_credentials_and_approval(monkeypatch):

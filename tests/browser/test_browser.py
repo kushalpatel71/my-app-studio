@@ -401,11 +401,23 @@ def test_review2_public_portfolio_keyboard_and_layout(page, server, width):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(server.url + "/portfolio")
     expect(page.get_by_role("heading", name="Kushal Patel", exact=True)).to_be_visible()
+    section_nav = page.get_by_role("navigation", name="On this page")
+    expect(page.get_by_role("navigation", name="Main navigation")).to_be_visible()
+    expect(section_nav).to_be_visible()
+    group = page.locator("article").filter(
+        has=page.get_by_role("heading", name="Group Content System", exact=True)
+    )
+    expect(group).to_contain_text("public reader and editorial workflow")
+    expect(group.get_by_role("link", name="Open group demo")).to_have_attribute(
+        "href", "https://physics.192.81.212.73.sslip.io/"
+    )
     expect(
-        page.get_by_text("Verified Plan review · private team project", exact=True)
-    ).to_be_visible()
+        group.get_by_role("link", name="Read the published guide")
+    ).to_have_attribute("href", "https://physics.192.81.212.73.sslip.io/guides/8")
+    for label in ("pytest checks", "Playwright checks", "GitHub CI"):
+        expect(page.get_by_role("link", name=label, exact=True)).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-    page.get_by_role("link", name="Projects", exact=True).focus()
+    section_nav.get_by_role("link", name="Projects", exact=True).focus()
     page.keyboard.press("Enter")
     assert page.url.endswith("#projects")
     page.get_by_role("link", name="Read RAG case study", exact=True).focus()
@@ -438,6 +450,217 @@ def test_review2_chat_error_state(page, server):
     expect(
         page.get_by_role("button", name="Ask the assistant", exact=True)
     ).to_be_enabled()
+
+
+@pytest.mark.parametrize("width", [1440, 390, 320])
+def test_review4_retrieved_passages_on_provider_error(page, server, width):
+    """Drive Chromium with the public error shape and inspect keyboard discovery."""
+    passage_id = "CBP-S01-v1-40f3df8f794e-2"
+    source_url = f"/rag/sources/{passage_id}"
+    page.set_viewport_size({"width": width, "height": 900})
+    page.goto(server.url + "/rag")
+    page.route(
+        "**/api/rag/ask",
+        lambda route: route.fulfill(
+            status=503,
+            json={
+                "generation": "unavailable",
+                "detail": "Generation failed: provider rejected the request. Please try again later.",
+                "error_code": "provider-http",
+                "trace": [
+                    {
+                        "id": passage_id,
+                        "title": "Site navigation",
+                        "url": source_url,
+                        "metric": "cosine",
+                        "score": 0.50502,
+                    }
+                ],
+            },
+        ),
+    )
+    question = page.get_by_label("Your question")
+    expect(question).to_have_accessible_description(
+        "Ask a question to search the approved guides. If the answer service is unavailable, the app will say so."
+    )
+    expect(page.get_by_text("sent to Google Gemini", exact=False)).to_be_visible()
+    expect(
+        page.get_by_text("Questions are not saved by this app.", exact=False)
+    ).to_be_visible()
+    expect(page.get_by_role("button", name="Import approved documents")).to_have_count(
+        0
+    )
+    question.fill(
+        "What happens when someone clicks View Details on a sample car build?"
+    )
+    page.keyboard.press("Tab")
+    ask = page.get_by_role("button", name="Ask the assistant")
+    expect(ask).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(page.locator("#rag-status")).to_have_text(
+        "Generation failed: provider rejected the request. Please try again later. "
+        "Reference: provider-http. Retrieved passages are still available."
+    )
+    expect(ask).to_be_focused()
+    expect(ask).to_be_enabled()
+    expect(page.locator("#rag-result")).to_be_hidden()
+    panel = page.locator("#retrieved-panel")
+    summary = panel.locator("summary", has_text="View retrieved passages")
+    page.keyboard.press("Tab")
+    expect(summary).to_be_focused()
+    expect(summary).to_have_css("outline-style", "solid")
+    assert summary.bounding_box()["height"] >= 44
+    page.keyboard.press("Enter")
+    link = panel.get_by_role("link", name="Site navigation · passage 2", exact=True)
+    page.keyboard.press("Tab")
+    expect(link).to_be_focused()
+    expect(link).to_have_attribute("href", source_url)
+    assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    trace = page.locator("#trace-panel")
+    page.keyboard.press("Tab")
+    expect(trace.locator("summary")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(trace.get_by_role("link")).to_have_text(f"{passage_id} · cosine 0.50502")
+
+
+def test_review4_abstention_explains_scope_and_clears_previous_result(page, server):
+    """A related scope passage is discoverable without becoming an answer citation."""
+    scope_id = "CBP-S05-v1-9a017135492c-3"
+    scope_url = f"/rag/sources/{scope_id}"
+    matching_trace = [
+        {
+            "id": "CBP-S01-v1-40f3df8f794e-2",
+            "title": "Site navigation",
+            "url": "/rag/sources/CBP-S01-v1-40f3df8f794e-2",
+            "source_id": "CBP-S01",
+            "metric": "cosine",
+            "score": 0.4802,
+        },
+        {
+            "id": scope_id,
+            "title": "Assistant scope and provenance",
+            "url": scope_url,
+            "source_id": "CBP-S05",
+            "metric": "cosine",
+            "score": 0.46964,
+        },
+    ]
+    replies = iter(
+        [
+            {
+                "generation": "gemini",
+                "trace": matching_trace,
+                "horsepower_scope_passage_id": scope_id,
+            },
+            {"generation": "gemini", "trace": matching_trace},
+            {
+                "generation": "gemini",
+                "trace": [matching_trace[0], dict(matching_trace[1], score=0.25)],
+                "horsepower_scope_passage_id": scope_id,
+            },
+            {
+                "generation": "not-called",
+                "trace": [dict(matching_trace[1], score=0.25)],
+            },
+            {"generation": "not-called", "trace": []},
+        ]
+    )
+    page.goto(server.url + "/rag")
+    page.route(
+        "**/api/rag/ask",
+        lambda route: route.fulfill(
+            json=dict(
+                next(replies),
+                answer="Insufficient evidence in the approved corpus.",
+                citations=[],
+                insufficient=True,
+            ),
+        ),
+    )
+    question = page.get_by_label("Your question")
+    ask = page.get_by_role("button", name="Ask the assistant")
+    panel = page.locator("#retrieved-panel")
+    gap = page.locator("#rag-evidence-gap")
+    question.fill(
+        "What is the verified measured horsepower of the Skyline sample build?"
+    )
+    ask.click()
+    expect(gap).to_have_text(
+        "The approved guides do not establish a verified horsepower figure. "
+        "Modification categories alone cannot verify one."
+    )
+    expect(page.get_by_role("heading", name="Evidence gap")).to_be_visible()
+    expect(page.get_by_role("heading", name="Supporting sources")).to_be_hidden()
+    expect(panel.get_by_role("link").first).to_have_text(
+        "Assistant scope and provenance · passage 3"
+    )
+    expect(panel.get_by_role("link").first).to_have_attribute("href", scope_url)
+    page.locator("#trace-panel summary").click()
+    expect(page.locator("#rag-trace a").first).to_contain_text("CBP-S01")
+
+    question.fill("Is there a verified HP figure for this build?")
+    ask.click()
+    expect(gap).to_have_text(
+        "The passages available for answering do not establish the requested fact."
+    )
+    expect(panel).to_be_visible()
+    expect(panel).not_to_have_attribute("open", "")
+    expect(
+        panel.get_by_role("link", name="Assistant scope", exact=False)
+    ).to_have_count(0)
+
+    ask.click()
+    expect(gap).to_have_text(
+        "The passages available for answering do not establish the requested fact."
+    )
+    expect(panel).not_to_have_attribute("open", "")
+
+    ask.click()
+    expect(gap).to_have_text(
+        "The search found no passage that met the threshold for answering."
+    )
+    expect(panel).to_be_hidden()
+    expect(page.locator("#trace-panel")).to_be_visible()
+
+    ask.click()
+    expect(gap).to_have_text(
+        "The search returned no passages from the approved guides."
+    )
+    expect(panel).to_be_hidden()
+    expect(page.locator("#trace-panel")).to_be_hidden()
+
+
+def test_review4_source_links_and_answer_render_as_plain_text(page, server):
+    """Keep text literal and allow links only to their indexed source routes."""
+    passage_id = "CBP-S01-v1-40f3df8f794e-2"
+    source_url = f"/rag/sources/{passage_id}"
+    source = {"id": passage_id, "title": "<em>Site navigation</em>", "url": source_url}
+    unsafe = {"id": passage_id, "title": "External title", "url": "javascript:"}
+    page.goto(server.url + "/rag")
+    page.route(
+        "**/api/rag/ask",
+        lambda route: route.fulfill(
+            json={
+                "generation": "gemini",
+                "answer": "<em>View Details opens a sample build.</em>",
+                "insufficient": False,
+                "trace": [dict(source, metric="cosine", score=0.50502), unsafe],
+                "citations": [source, unsafe],
+            },
+        ),
+    )
+    page.get_by_label("Your question").fill("Where does View Details take me?")
+    page.get_by_role("button", name="Ask the assistant").click()
+    answer = page.locator("#rag-answer")
+    expect(answer).to_have_text("<em>View Details opens a sample build.</em>")
+    expect(page.get_by_role("heading", name="Supporting sources")).to_be_visible()
+    links = page.locator("#rag-citations a")
+    expect(links).to_have_count(1)
+    expect(links).to_have_text(f"<em>Site navigation</em> · {passage_id}")
+    expect(links).to_have_attribute("href", source_url)
+    expect(page.locator("#rag-result em")).to_have_count(0)
+    expect(page.locator("#rag-trace a")).to_have_count(1)
+    expect(page.locator("#retrieved-panel")).to_be_hidden()
 
 
 @pytest.mark.parametrize("width", [1440, 768, 390, 320])

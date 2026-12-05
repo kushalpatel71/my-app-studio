@@ -401,11 +401,23 @@ def test_review2_public_portfolio_keyboard_and_layout(page, server, width):
     page.set_viewport_size({"width": width, "height": 900})
     page.goto(server.url + "/portfolio")
     expect(page.get_by_role("heading", name="Kushal Patel", exact=True)).to_be_visible()
+    section_nav = page.get_by_role("navigation", name="On this page")
+    expect(page.get_by_role("navigation", name="Main navigation")).to_be_visible()
+    expect(section_nav).to_be_visible()
+    group = page.locator("article").filter(
+        has=page.get_by_role("heading", name="Group Content System", exact=True)
+    )
+    expect(group).to_contain_text("public reader and editorial workflow")
+    expect(group.get_by_role("link", name="Open group demo")).to_have_attribute(
+        "href", "https://physics.192.81.212.73.sslip.io/"
+    )
     expect(
-        page.get_by_text("Verified Plan review · private team project", exact=True)
-    ).to_be_visible()
+        group.get_by_role("link", name="Read the published guide")
+    ).to_have_attribute("href", "https://physics.192.81.212.73.sslip.io/guides/8")
+    for label in ("pytest checks", "Playwright checks", "GitHub CI"):
+        expect(page.get_by_role("link", name=label, exact=True)).to_be_visible()
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-    page.get_by_role("link", name="Projects", exact=True).focus()
+    section_nav.get_by_role("link", name="Projects", exact=True).focus()
     page.keyboard.press("Enter")
     assert page.url.endswith("#projects")
     page.get_by_role("link", name="Read RAG case study", exact=True).focus()

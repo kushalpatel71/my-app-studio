@@ -87,3 +87,61 @@ def test_real_embedding_to_simulated_generation_and_source(
     )
     assert response.status_code == 503
     assert "timed out" in response.json()["detail"]
+
+
+def test_peer_questions_keep_error_trace_and_abstention_distinct(
+    client, tmp_path, simulated_provider, monkeypatch
+):
+    """Use the real exact questions for retrieval and model only the provider outcomes."""
+    index = RagStore(tmp_path / "peer-questions")
+    assert index.ingest()["chunks"] == 18
+    client.app.state.rag_store = index
+
+    monkeypatch.setattr(
+        review2, "generate", lambda q, p: rag_generation.generate(q + " SIM_ERROR", p)
+    )
+    response = client.post(
+        "/api/rag/ask",
+        json={
+            "question": "What happens when someone clicks View Details on a sample car build?"
+        },
+    )
+    assert response.status_code == 503
+    data = response.json()
+    assert data["generation"] == "unavailable"
+    assert data["error_code"] == "provider-http"
+    assert "horsepower_scope_passage_id" not in data
+    assert data["detail"] == (
+        "Generation failed: provider rejected the request. Please try again later."
+    )
+    assert "answer" not in data and "citations" not in data
+    navigation = next(
+        p for p in data["trace"] if p["id"] == "CBP-S01-v1-40f3df8f794e-2"
+    )
+    assert navigation["title"] == "Site navigation"
+    source = client.get(navigation["url"])
+    assert source.status_code == 200
+    assert "View Details opens an individual sample build detail page." in source.text
+
+    monkeypatch.setattr(
+        review2,
+        "generate",
+        lambda q, p: rag_generation.generate(q + " SIM_UNSUPPORTED", p),
+    )
+    response = client.post(
+        "/api/rag/ask",
+        json={
+            "question": "What is the verified measured horsepower of the Skyline sample build?"
+        },
+    )
+    assert response.status_code == 200
+    data = response.json()
+    assert data["insufficient"] is True
+    assert data["citations"] == []
+    scope = next(p for p in data["trace"] if p["id"] == "CBP-S05-v1-9a017135492c-3")
+    assert data["horsepower_scope_passage_id"] == scope["id"]
+    assert scope["score"] >= 0.30
+    assert scope["title"] == "Assistant scope and provenance"
+    source = client.get(scope["url"])
+    assert source.status_code == 200
+    assert "The corpus contains no measured horsepower gains" in source.text

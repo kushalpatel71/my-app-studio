@@ -191,13 +191,17 @@ nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; t
 #rag-form { display: grid; gap: .8rem; margin-top: 2rem; }
 #rag-form textarea { width: 100%; min-height: 120px; padding: 1rem; border: 1px solid #8c9b91; border-radius: .5rem; background: #111a15; color: #f4f7f5; font: inherit; resize: vertical; }
 #rag-form button { justify-self: start; }
+#question-help { margin: 0; }
 #rag-status { min-height: 1.6em; }
 #rag-answer, .source-passage { white-space: pre-wrap; }
 .source-passage { margin-inline: 0; padding: 1.5rem; border-left: 3px solid #b9f45e; background: #202925; }
 .portfolio :focus-visible { outline: 3px solid #b9f45e; outline-offset: 4px; }
-#trace-panel { border: 1px solid #52605c; padding: 1rem; border-radius: .5rem; overflow-wrap: anywhere; }
-#rag-result { padding: 1.5rem; background: #202925; border-radius: 1rem; }
-#rag-form button:disabled { opacity: .65; cursor: wait; }
+#retrieved-panel, #trace-panel { margin-block: .8rem; border: 1px solid #52605c; padding: .25rem 1rem; border-radius: .5rem; overflow-wrap: anywhere; }
+#retrieved-panel { background: #202925; border-color: #b9f45e; }
+#retrieved-panel summary, #trace-panel summary { min-height: 44px; padding-block: .65rem; cursor: pointer; }
+#retrieved-panel summary { color: #d0f6a4; font-weight: 750; }
+#rag-result { padding: 1.5rem; background: #202925; border-radius: 1rem; overflow-wrap: anywhere; }
+#rag-form button[aria-disabled="true"] { opacity: .65; cursor: wait; }
 @media (max-width: 700px) {
   .project-grid, .skills-grid { grid-template-columns: 1fr; }
   .portfolio-section { padding-block: 1.6rem; }

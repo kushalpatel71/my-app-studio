@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import threading
 import time
 
@@ -94,9 +95,26 @@ def import_corpus(request: Request):
         ) from error
 
 
+def horsepower_scope_passage(question, selected):
+    """Identify the retrieved passage that explicitly rules out a measurement."""
+    if not re.search(r"\b(?:horse[\s-]?power|bhp|whp|hp)\b", question, re.IGNORECASE):
+        return None
+    for passage in selected:
+        if passage["source_id"] != "CBP-S05":
+            continue
+        body = " ".join(passage["text"].partition("\n")[2].split())
+        if body.startswith("The corpus contains no measured horsepower gains,") and (
+            body.endswith(
+                "Never infer a horsepower number from a modification category."
+            )
+        ):
+            return passage["id"]
+    return None
+
+
 @router.post("/api/rag/ask")
 def ask(request: Request, question: Question):
-    """Embed → retrieve → bounded model context → validate citations."""
+    """Validate citations and optionally identify a scope passage for an abstention."""
     index = store(request)
     now = int(time.time())
     peer = client_identity(request, request.app.state.rag_trusted_proxies)
@@ -148,4 +166,8 @@ def ask(request: Request, question: Question):
         {"id": ident, "title": sources[ident]["title"], "url": sources[ident]["url"]}
         for ident in output["citations"]
     ]
+    if output["insufficient"]:
+        scope_id = horsepower_scope_passage(question.question, selected)
+        if scope_id:
+            output["horsepower_scope_passage_id"] = scope_id
     return dict(output, trace=trace, generation="gemini")

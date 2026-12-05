@@ -1,17 +1,56 @@
 "use strict";
 const form = document.getElementById("rag-form");
+const button = document.getElementById("ask-button");
+const status = document.getElementById("rag-status");
+const result = document.getElementById("rag-result");
+const gap = document.getElementById("rag-evidence-gap");
+const support = document.getElementById("rag-support");
+const citations = document.getElementById("rag-citations");
+const retrievedPanel = document.getElementById("retrieved-panel");
+const retrieved = document.getElementById("rag-retrieved");
+const tracePanel = document.getElementById("trace-panel");
+const trace = document.getElementById("rag-trace");
+
+function hasSourceLink(source) {
+  return typeof source?.id === "string"
+    && /^CBP-S0[1-5]-v[1-9][0-9]*-[a-f0-9]{12}-[1-9][0-9]*$/.test(source.id)
+    && typeof source.title === "string" && source.title.trim() !== ""
+    && source.url === `/rag/sources/${source.id}`;
+}
+
+function addSourceLink(list, source, label) {
+  const item = document.createElement("li");
+  const link = document.createElement("a");
+  link.href = source.url;
+  link.textContent = label;
+  item.append(link);
+  list.append(item);
+}
+
+function showRetrieved(passages, scopePassages = []) {
+  const ordered = [...scopePassages, ...passages.filter(p => !scopePassages.includes(p))];
+  for (const passage of ordered) {
+    const ordinal = passage.id.split("-").at(-1);
+    addSourceLink(retrieved, passage, `${passage.title} · passage ${ordinal}`);
+  }
+  retrievedPanel.hidden = !ordered.length;
+  retrievedPanel.open = scopePassages.length > 0;
+}
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const button = document.getElementById("ask-button");
-  const status = document.getElementById("rag-status");
-  const result = document.getElementById("rag-result");
-  const panel = document.getElementById("trace-panel");
-  const trace = document.getElementById("rag-trace");
-  const citations = document.getElementById("rag-citations");
-  button.disabled = true;
+  if (button.getAttribute("aria-disabled") === "true") return;
+  const question = document.getElementById("question").value;
+  button.setAttribute("aria-disabled", "true");
   status.textContent = "Searching approved documents and generating an answer…";
   result.hidden = true;
-  panel.hidden = true;
+  gap.hidden = true;
+  support.hidden = true;
+  retrievedPanel.hidden = true;
+  retrievedPanel.open = false;
+  tracePanel.hidden = true;
+  tracePanel.open = false;
+  retrieved.replaceChildren();
   trace.replaceChildren();
   citations.replaceChildren();
   const controller = new AbortController();
@@ -19,45 +58,56 @@ form.addEventListener("submit", async (event) => {
   try {
     const response = await fetch("/api/rag/ask", {
       method: "POST", headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({question: document.getElementById("question").value}),
+      body: JSON.stringify({question}),
       signal: controller.signal
     });
     const data = await response.json();
-    for (const passage of data.trace || []) {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = passage.url;
-      link.textContent = `${passage.id} · ${passage.metric} ${passage.score}`;
-      item.append(link);
-      trace.append(item);
+    const passages = (Array.isArray(data.trace) ? data.trace : []).filter(hasSourceLink);
+    for (const passage of passages) {
+      addSourceLink(trace, passage, `${passage.id} · ${passage.metric} ${passage.score}`);
     }
-    panel.hidden = !(data.trace || []).length;
+    tracePanel.hidden = !passages.length;
     if (!response.ok) {
-      status.textContent = typeof data.detail === "string" ? data.detail : "Question rejected. Check its length and try again.";
-      if (typeof data.error_code === "string") status.textContent += ` Reference: ${data.error_code}.`;
+      let message = typeof data.detail === "string" ? data.detail : "Question rejected. Check its length and try again.";
+      if (typeof data.error_code === "string") message += ` Reference: ${data.error_code}.`;
+      if (data.generation === "unavailable" && passages.length) {
+        message += " Retrieved passages are still available.";
+        showRetrieved(passages);
+      }
+      status.textContent = message;
       return;
     }
     document.getElementById("rag-answer").textContent = data.answer;
-    for (const source of data.citations) {
-      const item = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = source.url;
-      link.textContent = `${source.title} · ${source.id}`;
-      item.append(link);
-      citations.append(item);
-    }
-    if (!data.citations.length) {
-      const item = document.createElement("li");
-      item.textContent = "No supporting citation: insufficient evidence.";
-      citations.append(item);
+    document.getElementById("answer-heading").textContent = data.insufficient ? "Evidence gap" : "Answer";
+    if (data.insufficient) {
+      if (data.generation === "not-called") {
+        gap.textContent = passages.length
+          ? "The search found no passage that met the threshold for answering."
+          : "The search returned no passages from the approved guides.";
+      } else {
+        const scope = passages.filter(p =>
+          p.id === data.horsepower_scope_passage_id && Number.isFinite(p.score) && p.score >= 0.30
+        );
+        gap.textContent = scope.length
+          ? "The approved guides do not establish a verified horsepower figure. Modification categories alone cannot verify one."
+          : "The passages available for answering do not establish the requested fact.";
+        showRetrieved(passages, scope);
+      }
+      gap.hidden = false;
+      status.textContent = "Insufficient evidence.";
+    } else {
+      for (const source of data.citations.filter(hasSourceLink)) {
+        addSourceLink(citations, source, `${source.title} · ${source.id}`);
+      }
+      support.hidden = !citations.childElementCount;
+      status.textContent = support.hidden ? "Answer ready." : "Answer ready. Inspect the supporting passages.";
     }
     result.hidden = false;
-    status.textContent = data.insufficient ? "Insufficient evidence." : "Answer ready. Inspect the supporting passages.";
   } catch (error) {
     status.textContent = error.name === "AbortError" ? "Request timed out. Please try again later." : "Connection failed. Please try again later.";
   } finally {
     clearTimeout(timeout);
-    button.disabled = false;
+    button.removeAttribute("aria-disabled");
   }
 });
 

@@ -56,6 +56,12 @@ def portfolio(request: Request):
     return page(request, "portfolio.html")
 
 
+@router.get("/portfolio/projects/portfolio", include_in_schema=False)
+def portfolio_case_study(request: Request):
+    """Show the career research and portfolio evidence."""
+    return page(request, "portfolio_case.html")
+
+
 @router.get("/portfolio/projects/rag", include_in_schema=False)
 def case_study(request: Request):
     """Expose implementation decisions and honest operational status."""

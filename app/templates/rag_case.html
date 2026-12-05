@@ -1,8 +1,74 @@
 {% extends "base.html" %}
-{% block title %}Knowledge Assistant · RAG case study{% endblock %}
+{% block title %}RAG App + Technical Research · Kushal Patel{% endblock %}
 {% block content %}
-<article class="portfolio portfolio-section"><p class="eyebrow">Individual RAG project</p><h1>Evidence before answers.</h1><p class="portfolio-lead">Car Builds Knowledge Assistant</p><p>A public assistant for navigating the car website and interpreting its illustrative content. It does not provide mechanical instructions or measured performance claims.</p><a class="button" href="/rag">Open the assistant</a> <a href="/portfolio">Back to portfolio</a>
-<section class="portfolio-section"><h2>From five guides to a traceable answer</h2><ol class="workflow-list"><li>Administrator imports only allowlisted, original Markdown guides.</li><li>Validate permissions and versions; split headings/paragraphs within 200 word pieces.</li><li>CPU MiniLM creates real vectors; Chroma persists a complete snapshot.</li><li>Embed the question and select the top three cosine-ranked passages.</li><li>Send sufficiently relevant evidence to server-side Gemini.</li><li>Reject unretrieved citation IDs and link accepted references to indexed passages.</li></ol><p>The approved corpus covers navigation, sample-build interpretation, modification categories, account access, and assistant scope. Private accounts never enter retrieval.</p></section>
-<section class="portfolio-section"><h2>Decisions and checks</h2><p>Chroma uses the ONNX export of all-MiniLM-L6-v2 to avoid PyTorch’s runtime footprint on the small CPU server. SQLite FTS5 provides an exact-term baseline over the same active passages. A graph database would add operations without a demonstrated benefit for five guides.</p><p>Import activates a complete version only after embeddings and storage succeed. Unchanged reimport is idempotent. Changed source bytes require a version bump; current retrieval excludes old versions while historical citations remain readable.</p><p>Current instance: <strong>{{ stats.documents }} documents / {{ stats.chunks }} chunks indexed</strong>. This counter proves storage state, not successful generation. Real provider credentials and a confirmed free-tier project are required. The hosted import → retrieval → Gemini answer → source journey was verified. Actual results and remaining limitations are linked below.</p><p><a href="https://github.com/kushalpatel71/my-app-studio/blob/main/docs/review1/README.md">Actual check record, source manifest, evaluation and limitations ↗</a></p></section>
-<section class="portfolio-section"><h2>My contribution</h2><p>I selected the car topic and set the evidence and preservation requirements. AI assisted with the original guides, application code, tests and evaluation.</p><h2>Results and limits</h2><p>The December 4 technical baseline delivered a navigation answer with a working citation and abstained on verified Skyline horsepower. <a href="https://github.com/kushalpatel71/my-app-studio/blob/5324e40226cfdd1ccdbc6f9dd5686991418bcd7a/docs/review1/README.md#exact-questions-and-technical-baseline">See both hosted answers and opened sources</a>.</p><p>Similarity is not proof of relevance. Citation validation proves an ID was retrieved; each claim still needs evidence review. The five-question evaluation is a small diagnostic set.</p></section></article>
+<article class="portfolio portfolio-section">
+  <p class="eyebrow">RAG App + Technical Research</p>
+  <h1>Evidence before answers.</h1>
+  <p class="portfolio-lead">Car Builds Knowledge Assistant</p>
+  <p>Visitors can ask how to navigate Car Builders Place or interpret its illustrative build pages without searching the whole site. The assistant links to evidence in the project guides and explains when those guides lack the information a question needs.</p>
+  <p><a class="button" href="/rag">Open the assistant</a> <a href="/portfolio">Back to portfolio</a></p>
+
+  <section class="portfolio-section">
+    <h2>Why MiniLM and Chroma</h2>
+    <p>These questions ask for short passages, including paraphrases of the guides. The ONNX version of all-MiniLM-L6-v2 embeds passages and questions locally on a small CPU host. Chroma stores the vectors persistently and ranks them by cosine similarity. A graph could follow explicit relationships between builds, pages, and modification categories, but five prose guides did not justify authoring and maintaining a second representation.</p>
+    <p>SQLite FTS5 is the keyword comparison over the same active passages. In the small Review 3 retrieval evaluation, vector and keyword search each placed the expected source first for 10 of 11 answerable questions. That restricted comparison leaves the relative performance on broader questions open.</p>
+    <p class="project-links">
+      <a href="https://github.com/kushalpatel71/my-app-studio/blob/536912545fc7b5c9826567c8b5dbf422235cc163/docs/review1/README.md#compare-bounded-approaches-and-decide">Technical research and alternatives</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/blob/536912545fc7b5c9826567c8b5dbf422235cc163/docs/rag/review3/retrieval-evaluation.json">Retrieval evaluation results</a>
+    </p>
+  </section>
+
+  <section class="portfolio-section">
+    <h2>From approved Markdown to a traceable answer</h2>
+    <ol class="workflow-list">
+      <li>An administrator imports the allowlisted Markdown guides. The manifest records each guide’s source ID, version, origin, author, and permission. The app hashes the original bytes.</li>
+      <li>The app splits the guides into paragraph passages with their headings, capped at 200 tokenizer tokens per passage. Each passage ID includes the source, version, hash prefix, and passage number.</li>
+      <li>MiniLM embeds the passages. Chroma persists the vectors while SQLite stores the passage text and provenance. The app activates a complete snapshot after indexing succeeds. Changed source content requires a new version, and older source links remain readable.</li>
+      <li>The app embeds the question and retrieves up to three cosine-ranked passages from the active snapshot. Only passages scoring at least 0.30 can enter the prompt. With no qualifying passage, the app reports insufficient evidence without calling Gemini.</li>
+      <li>Server-side Gemini receives the question and selected evidence. The app validates returned citation IDs against the passages sent to Gemini before showing <strong>Supporting sources</strong>.</li>
+      <li>Opening a citation shows the exact indexed passage, source version, provenance, and file location when available. A valid ID confirms the passage came from the retrieved context. The reader still checks whether its text supports the claim.</li>
+    </ol>
+    <p>Current index: <strong>{{ stats.documents }} documents / {{ stats.chunks }} chunks indexed</strong>.</p>
+    <p class="project-links">
+      <a href="https://github.com/kushalpatel71/my-app-studio/blob/c293fc14934c25d379587001ede6578be3c2e50d/docs/rag/corpus/manifest.json">Approved source manifest</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/blob/c293fc14934c25d379587001ede6578be3c2e50d/app/rag_store.py">Import and retrieval code</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/blob/c293fc14934c25d379587001ede6578be3c2e50d/app/rag_generation.py">Generation and citation validation code</a>
+    </p>
+  </section>
+
+  <section class="portfolio-section">
+    <h2>Two classroom questions</h2>
+    <div class="project-grid">
+      <article class="project-card">
+        <h3>Supported answer</h3>
+        <p><strong>What happens when someone clicks View Details on a sample car build?</strong></p>
+        <p>In the final live peer test, the assistant said that <strong>View Details</strong> opens an individual sample build detail page with the example car and labeled modification categories. The classmate opened <strong>Site navigation</strong> directly from <strong>Supporting sources</strong> and confirmed the claim.</p>
+        <blockquote class="source-passage">View Details opens an individual sample build detail page.</blockquote>
+        <p><a href="https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S01-v1-40f3df8f794e-2">Open Site navigation · passage 2</a></p>
+      </article>
+      <article class="project-card">
+        <h3>Insufficient evidence</h3>
+        <p><strong>What is the verified measured horsepower of the Skyline sample build?</strong></p>
+        <p>The assistant reported <strong>Insufficient evidence</strong>. The guides do not establish a verified horsepower figure. Modification categories alone cannot verify one.</p>
+        <p>In the final live retry, <strong>View retrieved passages</strong> opened with <strong>Assistant scope and provenance · passage 3</strong> first. The classmate confirmed the guide’s measurement limitation. The scope passage explains the gap, while the answer has no supporting citations.</p>
+        <p><a href="https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S05-v1-9a017135492c-3">Open Assistant scope and provenance · passage 3</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="portfolio-section">
+    <h2>What changed after peer testing</h2>
+    <p>In the first test, retrieval found the navigation passage, but Gemini failed. The classmate could find that passage only through technical IDs and scores and found the initial horsepower refusal vague. I added readable retrieved-source links and a specific explanation when a qualifying scope passage documents the measurement gap.</p>
+    <p>An initial retry still showed the older controls. Codex reproduced the stale-script behavior in Chromium and used a SHA-256 version in the RAG script URL so a browser can fetch the current script. The classmate’s earlier browser cache was unavailable for inspection. After the fix, the classmate verified both classroom examples and found titled links easier to use.</p>
+    <p>Provider failures can still occur. When generation fails and retrieval returns usable passages, <strong>View retrieved passages</strong> exposes them separately from validated citations. Simulated Chromium tests verified that fallback. Generation succeeded on the final live peer attempt, so that retry verified the answer and evidence-gap states.</p>
+    <p>I chose the topic, set the evidence requirements, supplied the questions, and relayed the classmate’s observations. Codex assisted with the guides, implementation, tests, and evidence record.</p>
+    <p class="project-links">
+      <a href="https://github.com/kushalpatel71/my-app-studio/blob/536912545fc7b5c9826567c8b5dbf422235cc163/docs/review1/README.md#final-rag-peer-follow-up">Final peer evidence</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/issues/13">Peer review · Issue #13</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/pull/15">Versioned JavaScript fix</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/blob/c293fc14934c25d379587001ede6578be3c2e50d/tests/browser/test_browser.py">Chromium regression tests</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/actions/runs/47476848099">Linux, Windows, and RAG CI for the deployed revision</a>
+    </p>
+  </section>
+</article>
 {% endblock %}

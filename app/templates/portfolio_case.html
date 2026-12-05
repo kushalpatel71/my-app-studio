@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Portfolio + Career Research · Kushal Patel{% endblock %}
+{% block content %}
+<article class="portfolio portfolio-section">
+  <h1>Portfolio + Career Research</h1>
+  <p class="portfolio-lead">AI Application / Product Engineering</p>
+  <p>I built a portfolio for recruiters and hiring reviewers who want to inspect an application, understand my contribution, and see how I tested it.</p>
+  <p><a href="/portfolio">Back to portfolio</a></p>
+
+  <section class="portfolio-section">
+    <h2>Employer research and my evidence</h2>
+    <p>I compared these two roles in November 2026. The postings informed my direction and what I chose to demonstrate through coursework.</p>
+    <div class="project-grid">
+      <article class="project-card">
+        <h3>GovWell · AI Product Engineer</h3>
+        <p>The role called for improving retrieval and evaluation, shipping AI features, and iterating based on production usage. My course evidence is a FastAPI assistant with inspectable passages and tests for unsupported answers and invalid citations.</p>
+        <p class="project-links">
+          <a href="https://jobs.ashbyhq.com/GovWell/7c4cff34-bd8d-41d7-a54b-8f9ee0d96ac3/">Original GovWell posting</a>
+          <a href="https://github.com/kushalpatel71/my-app-studio/blob/c293fc14934c25d379587001ede6578be3c2e50d/tests/test_rag_release.py">Provider and citation tests</a>
+        </p>
+      </article>
+      <article class="project-card">
+        <h3>Palantir · Forward Deployed Software Engineer</h3>
+        <p>The commercial new-grad role described architecture decisions, customer-specific applications, and stakeholder delivery. My coursework shows a bounded application, tested account permissions, and an integrated group workflow. Enterprise customer delivery is a gap in my experience.</p>
+        <p class="project-links">
+          <a href="https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728">Original Palantir posting</a>
+          <a href="https://github.com/kushalpatel71/my-app-studio/pull/6">Account roles implementation</a>
+        </p>
+      </article>
+    </div>
+    <p><a href="https://github.com/kushalpatel71/my-app-studio/blob/536912545fc7b5c9826567c8b5dbf422235cc163/docs/review1/README.md#research-three-original-employer-records">Read my dated notes from the original postings</a>.</p>
+  </section>
+
+  <section class="portfolio-section">
+    <h2>Why I put evidence first</h2>
+    <p>A reader needs to find a relevant skill and check the work behind it. I put projects and results near the top, with links to code, tests, and live examples. The case studies identify my decisions, the assistance I received, and the limits of each result.</p>
+    <p>A classmate’s first pass found that the global and portfolio menus were hard to distinguish, evidence was hard to scan, and the group card focused on planning. I moved the section links into <strong>On this page</strong>, labeled <strong>My contribution</strong> and <strong>Result</strong>, and linked the group’s implemented work.</p>
+    <p>On the live retry, the classmate found my career direction, opened the pytest evidence, visited the individual RAG article and returned, and verified my group contribution. They found the layout easier to follow. The duplicate <strong>About</strong> label and the suggestion to rename <strong>Read the contribution record</strong> to <strong>Read group case study</strong> remain open usability suggestions.</p>
+    <p class="project-links">
+      <a href="https://github.com/kushalpatel71/my-app-studio/blob/536912545fc7b5c9826567c8b5dbf422235cc163/docs/review1/README.md#portfolio-peer-walkthrough-and-evidence">Portfolio peer retry</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/issues/13">Peer review · Issue #13</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/pull/14">Review 4 Portfolio changes</a>
+      <a href="https://github.com/kushalpatel71/my-app-studio/actions/runs/47483228265">Review 4 documentation merge CI</a>
+    </p>
+  </section>
+
+  <section class="portfolio-section">
+    <h2>Individual and group contributions</h2>
+    <div class="project-grid">
+      <article class="project-card">
+        <h3>Car Builders Place and the assistant</h3>
+        <p>I chose the showcase and assistant topics and specified access, evidence, and peer-check requirements. Codex helped implement and test the work. The showcase lets visitors explore sample builds and the assistant lets them inspect a source behind an answer.</p>
+        <p class="project-links">
+          <a href="/">Open Car Builders Place</a>
+          <a href="/portfolio/projects/rag">Read RAG App + Technical Research</a>
+          <a href="https://github.com/kushalpatel71/my-app-studio/blob/c293fc14934c25d379587001ede6578be3c2e50d/app/features/review2.py">Portfolio and assistant route code</a>
+        </p>
+      </article>
+      <article class="project-card">
+        <h3>Group Content System</h3>
+        <p>I led the public reader and editorial workflow implementation with AI assistance, integrated the release, and submitted a source-checked free-fall guide for independent review. The published guide shows the reviewer’s credit, the worked calculation, and its assumptions.</p>
+        <p class="project-links">
+          <a href="https://physics.192.81.212.73.sslip.io/">Open Physics Study Guide</a>
+          <a href="https://physics.192.81.212.73.sslip.io/guides/8">Read the published free-fall guide</a>
+          <a href="https://github.com/kushalpatel71/my-app-studio/blob/536912545fc7b5c9826567c8b5dbf422235cc163/docs/review1/README.md#case-study--group-content-system">Read my verified contribution record</a>
+        </p>
+      </article>
+    </div>
+  </section>
+</article>
+{% endblock %}

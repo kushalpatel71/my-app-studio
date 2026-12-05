@@ -685,3 +685,111 @@ Separate full Python 3.12 regression with real vectors and isolated HTTP simulat
 **Next:** For the Improve stage, broader query/reliability and multi-part coverage checks, safe upstream-status diagnostics, retention, and genuine peer fix/retest for Improve. Student interpretation is supplied and approved above; real peer feedback remains pending. Implementation, original guides, tests, deployment and record drafting were AI-assisted.
 
 [Source manifest](https://github.com/kushalpatel71/my-app-studio/blob/main/docs/rag/corpus/manifest.json) · [Deployment/rollback runbook](https://github.com/kushalpatel71/my-app-studio/blob/main/deploy/README.md) · [PR #12](https://github.com/kushalpatel71/my-app-studio/pull/12) · [Issue #11](https://github.com/kushalpatel71/my-app-studio/issues/11) · [CI](https://github.com/kushalpatel71/my-app-studio/actions/runs/45677813666)
+
+# Review 4 — Improve
+
+Individual Improve is due **Thursday, December 10, 2026, at 11:59 PM Eastern**. The same Canvas assignment collects both individual deliverables. Each needs a real peer attempt, an issue supported by that observation, a meaningful change and a retry. [Canvas assignment](https://njit.instructure.com/courses/70733/assignments/769194) · [Official milestones and rubric](https://github.com/kaw393939/is373-studio/blob/main/docs/course/milestones.md) · [Portfolio brief](https://github.com/kaw393939/is373-studio/blob/main/docs/projects/portfolio.md) · [Individual RAG brief](https://github.com/kaw393939/is373-studio/blob/main/docs/projects/individual.md)
+
+**December 4 baseline.** Review 4 starts at main `637f13a768ecc318d312ddc9d83ee1e90976fd54` after Review 3 PR #12. The latest verified deploy receipt identifies live application revision `05f8da7bc6ffc6ff3470a53fa9dbba98cb4011d4`. Its runtime files match the Review 4 base. Public routes and answers were checked again on December 4. [Review 3 PR](https://github.com/kushalpatel71/my-app-studio/pull/12) · [Baseline Linux, Windows and RAG CI](https://github.com/kushalpatel71/my-app-studio/actions/runs/45690743388) · [Exact deployed revision receipt](../rag/review3/deployed-release.json)
+
+## Portfolio + career research — Review 4 Improve
+
+**Target role and reader.** AI Application / Product Engineering, for an early-career reviewer who wants to see an app and evaluate the evidence behind it. The earlier research compared this direction with Forward Deployed Engineering. GovWell's emphasis on grounded AI features informed the choice to show a retrieved passage alongside an answer. The Palantir comparison informed the use of working demos and linked decisions. [Career research and role comparison](#compare-directions-and-choose-the-reader)
+
+**One technical skill.** Verifying source-grounded application behavior. The answer endpoint limits the context to relevant retrieved passages. The generation validator rejects IDs outside that context. The regression checks separately exercise real retrieval, source links and failure cases. [Endpoint](../../app/features/review2.py) · [Citation validator](../../app/rag_generation.py) · [Real retrieval checks](../../tests/test_rag_real.py) · [Provider and request checks](../../tests/test_rag_release.py)
+
+### Case study — Car Builds Knowledge Assistant
+
+Visitors can ask how to navigate Car Builders Place and how to interpret its illustrative sample builds. Five original project guides are imported under an administrator-only workflow. CPU MiniLM embeddings and Chroma retrieve passages, and Gemini uses a bounded context to generate answers. Stable source links let the reader inspect the original passage and location. SQLite keyword search served as the comparison for the same corpus. It matched vector search on this small evaluation's expected-source top-one result (10/11), while one hosted multi-part answer omitted a requested fact. One verified answer and an honest refusal for the two Review 4 questions are shown below. The guides do not document measured performance, and transient upstream errors remain possible. [Live case study](https://carbuilders.192.81.212.73.sslip.io/portfolio/projects/rag) · [Open assistant](https://carbuilders.192.81.212.73.sslip.io/rag) · [Review 3 retrieval evaluation](../rag/review3/retrieval-evaluation.json) · [December 4 answer and citation receipt](../rag/review4/hosted-baseline.json)
+
+### Case study — Group Content System
+
+Physics Study Guide helps students check a worked example against the source passage and see the assumptions behind the calculation. Its public reader shows published guides and evidence, while a separate editorial workflow routes drafts through independent review before publication. The team kept stable retrieval for the release and preserved source revisions so reviewed citations could remain traceable. The public free-fall guide demonstrates this workflow with NASA source links and a worked example. Its constant-gravity calculation has stated assumptions, and a single classroom guide establishes only the demonstrated workflow. [Public project](https://physics.192.81.212.73.sslip.io/) · [Published guide](https://physics.192.81.212.73.sslip.io/guides/8)
+
+**Verified individual contribution.** Kushal led the reader and editorial workflow slice with AI assistance, integrated the release and submitted the corrected source-checked classroom guide for independent review. The reader and workflow implementation appears in his authored commit `eca5680eff1ffd106c47a9e63a39a8992c0bb14d`. The merged Build PR documents his integration decisions and the guide submission/publication record. Team review, database and intake work retain their original attribution. The private repository links require team access. [Authored implementation commit](https://github.com/kushalpatel71/is373-group-content-system/commit/eca5680eff1ffd106c47a9e63a39a8992c0bb14d) · [Merged group Build PR #5](https://github.com/kushalpatel71/is373-group-content-system/pull/5)
+
+### Portfolio peer walkthrough and evidence
+
+**Before the first attempt.** Public Chromium at 1440px and 390px reached the portfolio and the RAG case study without horizontal overflow on the portfolio. The target direction and skill links are present. The live Group Content System card describes only the Plan work and omits the now-verified Build contribution and public demo. The case study text above is prepared for the eventual portfolio update. Earlier group feedback covers the physics reader, a different task from finding career and contribution evidence on the portfolio. [Baseline browser receipt](../rag/review4/hosted-baseline.json)
+
+**Give the classmate only this task.** “Open my portfolio from the link. Tell me what role I’m aiming for, name one technical skill and open the evidence for it. Open a featured project, then show me what I personally contributed to the group project.” [Portfolio](https://carbuilders.192.81.212.73.sslip.io/portfolio)
+
+**Peer feedback reported by Kushal.** The reviewer, a classmate from IT490 System Integration, identified AI Application / Product Engineering as the target and Forward Deployed Engineering as the comparison. The classmate identified automated testing with pytest, Playwright and GitHub CI as a skill supported by the portfolio evidence. The Group Content System description showed the classmate planning, coordination, reader interface, editorial workflow, documentation and integration responsibilities.
+
+- The main site navigation and the portfolio section navigation sit close together and make the page look busy.
+- Evidence links, individual contributions and project outcomes could be easier to scan.
+- The group description still emphasizes planning and omits later implementation work.
+- The missing résumé, LinkedIn and group-demo links could make readers pause. The portfolio explains the missing professional links.
+
+Kushal supplied this paraphrase of the classmate's observations. Exact click order, specific opened URLs, browser/device and elapsed time were unreported. The [merged group PR](https://github.com/kushalpatel71/is373-group-content-system/pull/5) and [authored implementation commit](https://github.com/kushalpatel71/is373-group-content-system/commit/eca5680eff1ffd106c47a9e63a39a8992c0bb14d) independently support the later contribution. Both the public demo and published guide returned HTTP 200 on December 4. [Group demo](https://physics.192.81.212.73.sslip.io/) · [Public guide](https://physics.192.81.212.73.sslip.io/guides/8)
+
+**Peer-backed usability issue.** The portfolio presents two adjacent navigation bars and makes project evidence and contributions hard to scan. The Group Content System card stops at planning, though later work is verified. [Review 4 tracker — Portfolio](https://github.com/kushalpatel71/my-app-studio/issues/13#portfolio)
+
+**Agreed direction, code review pending.** Move the portfolio section links below the introductory block and style them as a compact “On this page” navigation. Keep the global header and existing section anchors. Use a consistent order in the project cards and case studies so the reader can scan the project result, individual contribution and evidence links. Link the testing skill directly to the [pytest checks](../../tests/test_rag_release.py), [Playwright checks](../../tests/browser/test_browser.py) and [passing baseline CI](https://github.com/kushalpatel71/my-app-studio/actions/runs/45690743388). Update the group card with the verified reader/editorial workflow and integration contribution, with the public demo and guide as its primary evidence. Keep AI assistance, limits and attribution visible. Résumé and LinkedIn remain unavailable until the owner supplies verified links. A spacing-only change would leave the evidence and later contribution hard to find.
+
+**Retry, pending.** Ask the same classmate to start at the same portfolio URL and repeat the original task without coaching. Record the actual click order, opened links, role, skill and contribution identified, and the classmate's comparison of navigation and evidence clarity. Check the changed desktop and narrow layouts, keyboard navigation and links before the retry.
+
+| Evidence | Status |
+| --- | --- |
+| First attempt and feedback | Reported above. Exact navigation, device, timing and opened URLs remain unreported. |
+| GitHub issue and scope | [Issue #13, Portfolio](https://github.com/kushalpatel71/my-app-studio/issues/13#portfolio). Direction agreed. Exact code review pending. |
+| Fix and retry | Pending. Record the approved change, the checks and the classmate's result on the same task. |
+
+**Contribution and assistance.** Kushal specified the career direction, course scope, preservation requirements and peer tasks, and relayed the classmate's observations. The group contribution above is grounded in the existing team records. Codex verified the sources and baseline, ran Chromium and drafted the record, case study copy and proposal. New personal research reasoning and the retry remain pending.
+
+## RAG app + technical research — Review 4 Improve
+
+The [approved source manifest](../rag/corpus/manifest.json) lists five original, versioned guides for navigation, sample builds, modification categories, access and assistant scope. Review 3's preserved five documents and 18 chunks back the existing MiniLM → Chroma → Gemini pipeline. The server uses the top three cosine-ranked chunks with scores of at least 0.30 for generation and validates returned IDs against that context. Opening the indexed passage checks support for the claim. File/line/normalized-character locations are derived from the saved source. [Storage](../../app/rag_store.py) · [Generation and validation](../../app/rag_generation.py) · [Request handling](../../app/features/review2.py) · [Evaluation](../../scripts/check_rag_release.py)
+
+### Exact questions and technical baseline
+
+Both questions were submitted through the live UI on December 4 in Chromium, independently of the classmate. Both returned HTTP 200 with `generation: gemini`. The receipt records the ranked hits, exact displayed text, opened passages and locations. [Hosted baseline receipt](../rag/review4/hosted-baseline.json)
+
+| Exact question | Actual answer and evidence |
+| --- | --- |
+| What happens when someone clicks View Details on a sample car build? | “Clicking View Details opens an individual sample build detail page.” The cited `CBP-S01-v1-40f3df8f794e-2` was the top hit (0.50502). It opened HTTP 200 and states, “View Details opens an individual sample build detail page.” [Navigation passage](https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S01-v1-40f3df8f794e-2) |
+| What is the verified measured horsepower of the Skyline sample build? | “Insufficient evidence in the approved corpus.” The approved guides contain no verified number. The response contained zero answer citations. Navigation ranked first (0.48020), while `CBP-S05-v1-9a017135492c-3` ranked second (0.46964) and opened HTTP 200 from the retrieval trace. It says, “If a question needs those facts, there is insufficient evidence.” [Scope passage](https://carbuilders.192.81.212.73.sslip.io/rag/sources/CBP-S05-v1-9a017135492c-3) · [Sample-build scope](../rag/corpus/sample-builds.md) |
+
+**Observed behavior and a bounded alternative.** For an insufficient response, the current validator deliberately returns an empty citation list. The UI exposes retrieved passages in the collapsed trace, with navigation first for the horsepower question. That is an evidence-discovery hypothesis for the peer test. If the classmate struggles to understand the gap, one bounded option is clearer insufficient-evidence copy and a more visible explanation of the scope, while preserving the distinction between related retrieval and support for a factual answer. Earlier Review 3 diagnosed a partial multi-part answer and a transient upstream 503; neither recurred in these two baseline questions. Do not change retrieval ranking or provider settings based solely on these two runs. [Earlier hosted evaluation](../rag/review3/hosted-evaluation.json) · [Known deployment failures and recovery](../rag/review3/deployment-summary.json)
+
+### RAG peer walkthrough and evidence
+
+**Peer feedback reported by Kushal.** The same classmate reviewed the page structure and instructions. The classmate reported that the browsing tool could neither submit the form nor operate the retrieval-trace controls. The classmate received no live generated answer to either question and did not inspect citations through the interactive interface. The credentials wording left the current availability of generation unclear to the classmate. The blocked interaction describes the browsing tool's capability. An application form failure remains unverified.
+
+**Proposed usability issue.** The live page still says “Generation requires configured server credentials” next to the index count. The template displays that sentence unconditionally. The December 4 technical baseline recorded two real Gemini responses from the same deployment, so the sentence describes a setup requirement without explaining what a visitor can do now. The classmate's interactive confirmation remains pending. [Live assistant](https://carbuilders.192.81.212.73.sslip.io/rag) · [Current template](../../app/templates/rag.html) · [Hosted baseline receipt](../rag/review4/hosted-baseline.json)
+
+**Agreed direction, interactive baseline and code review pending.** Keep the index count, scope and Gemini data-use disclosure. Replace the setup sentence with “Ask a question to search the approved guides. If the answer service is unavailable, the app will say so.” Let the actual response communicate service errors. A configured/online badge was considered. Checking configuration alone cannot establish that the provider will answer the next request. This copy change needs no new provider call and leaves the source corpus, retrieval, generation, citations and production settings in place.
+
+**First interactive attempt, pending.** Give the classmate the live assistant in a regular interactive browser before the copy change. “Open the assistant. Ask both questions below exactly as written, one at a time. Read each response. Use the references you find to check what the app says, then tell me what was clear or confusing.” [Assistant](https://carbuilders.192.81.212.73.sslip.io/rag)
+
+1. What happens when someone clicks View Details on a sample car build?
+2. What is the verified measured horsepower of the Skyline sample build?
+
+Before submission, record what the classmate thinks the page says about answer availability. For each question record the exact answer or error, any source/chunk ID and passage the classmate opens, whether the reference opens and supports the answer, and any confusion. Record what happened if the classmate cannot finish. Use the same browser and exact questions for the retry after the approved change when possible. Compare the two attempts, including the classmate's reading of the wording and whether the responses and source behavior still match expectations.
+
+| Evidence | Status |
+| --- | --- |
+| Page review | Reported above. The classmate observed ambiguous generation wording and a browsing-tool limitation. |
+| First interactive attempt | Pending for both questions and all source inspection. |
+| GitHub issue and scope | [Issue #13, RAG](https://github.com/kushalpatel71/my-app-studio/issues/13#rag). Direction agreed. Interactive confirmation and exact code review pending. |
+| Fix and retry | Pending. Record the exact answers or errors, sources and peer observations for both questions on the updated app. |
+
+**Contribution and assistance.** Kushal supplied the exact questions and preservation requirements, relayed the classmate's page review and agreed to the wording-first approach. Codex audited the implementation and corpus, ran the public technical baseline and drafted the record and copy proposal. The earlier hosted release, local provider simulations and the technical Gemini baseline each have their own receipts. The interactive peer test, implementation and retry remain pending.
+
+### Verification and release gate
+
+- **Full studio baseline.** `python3 studio.py check` passed Black, Pylint, 154 application tests, 18 unchanged instructor contracts and 19 real Chromium cases in Python 3.12.16. This covered account/login/logout, member/admin permissions, real embeddings, source locations, historical citations and new-process persistence. It reported the existing Starlette deprecation warning. [Local check receipt](../rag/review4/local-baseline.json)
+- **Repeat import and retrieval.** The existing 16-case local evaluation re-imported the same five documents and 18 chunks without switching generations. Vector and keyword each placed the expected source first for 10/11 and in the top three for 11/11 answerable questions. This run made zero hosted model calls. [Local check receipt](../rag/review4/local-baseline.json)
+- **Provider failure simulation.** The full check skipped five optional loopback tests. A separate Postman run passed all five after correcting the local test URL prefix. The first invocation reported four failures and one pass. The corrected run covered the modeled 503, timeout, invalid citation, success and abstention. The baseline Gemini answers above came from the live deployment. [Simulation context](../../postman/simulations/review2-provider.context.yaml)
+
+New application changes require rerunning the full baseline and checking the exact two questions on the approved release. GitHub CI for a Review 4 PR head is pending.
+
+If the peer fix needs a hosted release, confirm approval for the exact tested revision and schedule an app-only window under the existing runbook. Capture current app health, service and volume identities, and preserve the current image and private environment. Stop only this app briefly for a consistent private full-volume backup, verify the checksum off-host and test restore in isolation. Smoke-test the non-root candidate on disposable storage. Recreate only the app with the existing volume, then verify health, both exact live questions, citations, authorization/logouts, persistent counts and unrelated sites. If a release gate fails, restore the prior app image against the same volume. A live data restore needs a separate decision. Existing DigitalOcean hosting, Traefik, secrets and free-tier configuration stay in use. [Backup, recovery and rollback runbook](../../deploy/README.md) · [Prior hosted preservation and recovery](../rag/review3/deployed-release.json)
+
+### Canvas-ready Review 4 text — draft
+
+The links point to the Review 4 branch. The drafts below describe the evidence available as of December 4.
+
+**1. Portfolio + career research.** My target is AI Application / Product Engineering. A classmate identified that direction and my automated testing evidence. The classmate reported crowded navigation and a group project description that omitted later work. I verified my contribution through the merged group PR. The live update and peer retry are pending. [Live portfolio](https://carbuilders.192.81.212.73.sslip.io/portfolio) · [Portfolio Improve record](https://github.com/kushalpatel71/my-app-studio/blob/feature/review4-improve/docs/review1/README.md#portfolio--career-research--review-4-improve)
+
+**2. RAG app + technical research.** The technical baseline answered the navigation question with a working citation and reported insufficient evidence for verified Skyline horsepower. My classmate reviewed the page and raised a concern about answer availability. The browsing tool could not submit questions or open the retrieval trace, so the first interactive attempt, change and retry are pending. [Live assistant](https://carbuilders.192.81.212.73.sslip.io/rag) · [RAG Improve record](https://github.com/kushalpatel71/my-app-studio/blob/feature/review4-improve/docs/review1/README.md#rag-app--technical-research--review-4-improve)

@@ -6,9 +6,9 @@ assumptions:
     status: supported
     claim: The application handles the modeled JSON content shape, HTTP 503, invalid citations and a delayed response in the local simulation.
     reason: Five executed tests drove the real HTTP client and one full import/vector/chat/source flow against the stand-in.
-    verification: On 2026-11-23, tests/test_rag_provider_http.py passed 5 cases with RAG_SIMULATION_URL pointing to loopback. Request events confirmed the generateContent path. Timeout responses were delayed one second; the test client timeout was 0.2 seconds. No real Gemini request was made.
+    verification: On 2026-11-23, tests/test_rag_provider_http.py passed 5 cases with RAG_SIMULATION_URL pointing to loopback. Request events confirmed the generateContent path. Timeout responses were delayed one second; the test client timeout was 0.2 seconds. No real Gemini request was made. On 2026-12-04, Postman CLI 1.75.0 replayed all five successfully using the /gemini/v1beta/models/ loopback base. A first attempt without the model path failed four cases and never reached generateContent. The corrected invocation logged seven generateContent requests, including 503 and two delayed responses. See docs/rag/review4/local-baseline.json.
     source: tests/test_rag_provider_http.py; postman/mocks/gemini/default.js; app/rag_generation.py
-    updated_at: '2026-11-23'
+    updated_at: '2026-12-04'
   - id: real-provider-project-access
     status: supported
     claim: On 2026-11-23 the configured replacement key permitted real generateContent answers for the five recorded public-corpus evaluation questions.

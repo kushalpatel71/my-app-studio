@@ -1,5 +1,7 @@
 """Public access and direct authorization checks preserve the car-site boundary."""
 
+import hashlib
+
 import pytest
 
 from app import database
@@ -20,6 +22,30 @@ def test_public_features(client, path):
     assert 'href="/"' in response.text
     assert "Car Builders" in response.text
     assert response.headers["content-security-policy"]
+
+
+def test_rag_script_url_tracks_the_script_contents(client, monkeypatch, tmp_path):
+    original = client.get("/static/rag.js")
+    assert original.status_code == 200
+    original_digest = hashlib.sha256(original.content).hexdigest()
+    original_url = f"/static/rag.js?v={original_digest}"
+    page = client.get("/rag")
+    assert f'src="{original_url}"' in page.text
+    assert page.headers["cache-control"] == "no-store"
+    assert "script-src 'self'" in page.headers["content-security-policy"]
+    versioned = client.get(original_url)
+    assert versioned.status_code == 200
+    assert versioned.content == original.content
+
+    script = tmp_path / "rag.js"
+    script.write_bytes(original.content)
+    monkeypatch.setattr(review2, "RAG_SCRIPT", script)
+    assert f'src="{original_url}"' in client.get("/rag").text
+    changed = original.content + b"\n// changed fixture\n"
+    script.write_bytes(changed)
+    changed_url = f"/static/rag.js?v={hashlib.sha256(changed).hexdigest()}"
+    assert changed_url != original_url
+    assert f'src="{changed_url}"' in client.get("/rag").text
 
 
 def test_import_permissions_and_current_role(client, settings, monkeypatch):

@@ -1,6 +1,8 @@
 """Real Chromium checks; each run names its actual implemented lesson scope."""
 
 from dataclasses import dataclass, field
+import hashlib
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 import re
@@ -8,6 +10,7 @@ from pathlib import Path
 import socket
 import subprocess
 import sys
+from threading import Thread
 import time
 import urllib.error
 import urllib.request
@@ -628,6 +631,180 @@ def test_review4_abstention_explains_scope_and_clears_previous_result(page, serv
     )
     expect(panel).to_be_hidden()
     expect(page.locator("#trace-panel")).to_be_hidden()
+
+
+@pytest.mark.parametrize("width", [1440, 390])
+def test_review4_versioned_script_bypasses_warm_cache(page, server, tmp_path, width):
+    """Keep the old cache warm while loading the app's deployed HTML and new script."""
+    html = page.request.get(server.url + "/rag")
+    script = page.request.get(server.url + "/static/rag.js")
+    assert html.ok and script.ok
+    versioned_path = f"/static/rag.js?v={hashlib.sha256(script.body()).hexdigest()}"
+    assert f'src="{versioned_path}"' in html.text()
+
+    web = tmp_path / "site"
+    static = web / "static"
+    static.mkdir(parents=True)
+    asset = static / "rag.js"
+    asset.write_text("document.body.dataset.script = 'old';", encoding="utf-8")
+    for filename in ("cache-prime.html", "cache-probe.html"):
+        (web / filename).write_text(
+            '<!doctype html><body><script src="/static/rag.js"></script></body>',
+            encoding="utf-8",
+        )
+    (web / "rag.html").write_bytes(html.body())
+    for filename in ("brand.css", "static/site.css", "static/logo.svg"):
+        source = page.request.get(f"{server.url}/{filename}")
+        assert source.ok
+        (web / filename).write_bytes(source.body())
+
+    navigation = {
+        "id": "CBP-S01-v1-40f3df8f794e-2",
+        "title": "Site navigation",
+        "url": "/rag/sources/CBP-S01-v1-40f3df8f794e-2",
+        "metric": "cosine",
+        "score": 0.48,
+    }
+    scope = {
+        "id": "CBP-S05-v1-9a017135492c-3",
+        "title": "Assistant scope and provenance",
+        "url": "/rag/sources/CBP-S05-v1-9a017135492c-3",
+        "metric": "cosine",
+        "score": 0.47,
+    }
+    answers = iter(
+        [
+            (
+                503,
+                {
+                    "detail": "Generation failed: provider rejected the request.",
+                    "error_code": "provider-http",
+                    "generation": "unavailable",
+                    "trace": [navigation],
+                },
+            ),
+            (
+                200,
+                {
+                    "answer": "Insufficient evidence in the approved corpus.",
+                    "insufficient": True,
+                    "citations": [],
+                    "generation": "gemini",
+                    "horsepower_scope_passage_id": scope["id"],
+                    "trace": [navigation, scope],
+                },
+            ),
+            (
+                200,
+                {
+                    "answer": "View Details opens an individual sample build detail page.",
+                    "insufficient": False,
+                    "citations": [navigation],
+                    "generation": "gemini",
+                    "trace": [navigation],
+                },
+            ),
+        ]
+    )
+
+    class CachedScriptHandler(SimpleHTTPRequestHandler):
+        """Serve real app assets and simulate responses without disabling HTTP caching."""
+
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(web), **kwargs)
+
+        def end_headers(self):
+            if self.path == "/static/rag.js":
+                self.send_header("Cache-Control", "max-age=3600")
+            if self.path == "/rag.html":
+                self.send_header(
+                    "Content-Security-Policy", html.headers["content-security-policy"]
+                )
+                self.send_header("Cache-Control", html.headers["cache-control"])
+            super().end_headers()
+
+        def do_POST(self):
+            if self.path != "/api/rag/ask":
+                self.send_error(404)
+                return
+            self.rfile.read(int(self.headers["Content-Length"]))
+            status, response = next(answers)
+            payload = json.dumps(response).encode()
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def log_message(self, *_):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), CachedScriptHandler) as cache_server:
+        thread = Thread(target=cache_server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            origin = f"http://127.0.0.1:{cache_server.server_port}"
+            page.set_viewport_size({"width": width, "height": 900})
+            page.goto(origin + "/cache-prime.html")
+            expect(page.locator("body")).to_have_attribute("data-script", "old")
+            asset.write_bytes(script.body())
+            page.goto(origin + "/cache-probe.html")
+            expect(page.locator("body")).to_have_attribute("data-script", "old")
+
+            with page.expect_response(origin + versioned_path) as fresh_script:
+                page.goto(origin + "/rag.html")
+            assert fresh_script.value.status == 200
+            assert fresh_script.value.body() == script.body()
+
+            question = page.get_by_label("Your question")
+            ask = page.get_by_role("button", name="Ask the assistant")
+            question.fill(
+                "What happens when someone clicks View Details on a sample car build?"
+            )
+            ask.click()
+            panel = page.locator("#retrieved-panel")
+            expect(panel).to_be_visible()
+            expect(
+                page.get_by_role("heading", name="Supporting sources")
+            ).to_be_hidden()
+            panel.locator("summary").click()
+            expect(
+                panel.get_by_role("link", name="Site navigation · passage 2")
+            ).to_have_attribute("href", navigation["url"])
+
+            question.fill(
+                "What is the verified measured horsepower of the Skyline sample build?"
+            )
+            ask.click()
+            expect(page.locator("#rag-evidence-gap")).to_contain_text(
+                "do not establish a verified horsepower figure"
+            )
+            expect(
+                panel.get_by_role(
+                    "link", name="Assistant scope and provenance · passage 3"
+                )
+            ).to_have_attribute("href", scope["url"])
+            expect(
+                page.get_by_role("heading", name="Supporting sources")
+            ).to_be_hidden()
+
+            question.fill(
+                "What happens when someone clicks View Details on a sample car build?"
+            )
+            ask.click()
+            expect(page.locator("#rag-answer")).to_have_text(
+                "View Details opens an individual sample build detail page."
+            )
+            expect(page.locator("#rag-support").get_by_role("link")).to_have_attribute(
+                "href", navigation["url"]
+            )
+            expect(panel).to_be_hidden()
+            assert page.evaluate(
+                "document.documentElement.scrollWidth <= window.innerWidth"
+            )
+        finally:
+            cache_server.shutdown()
+            thread.join(timeout=5)
 
 
 def test_review4_source_links_and_answer_render_as_plain_text(page, server):

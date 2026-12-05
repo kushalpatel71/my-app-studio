@@ -18,6 +18,7 @@ from app.rag_generation import GenerationError, generate
 from app.rag_store import CorpusError, RagStore
 
 router = APIRouter()
+RAG_SCRIPT = Path(__file__).resolve().parents[1] / "static" / "rag.js"
 
 
 class Question(BaseModel):
@@ -64,7 +65,10 @@ def case_study(request: Request):
 @router.get("/rag", include_in_schema=False)
 def chat_page(request: Request):
     """Public interface; import controls still require server authorization."""
-    return page(request, "rag.html", stats=store(request).stats())
+    script_version = hashlib.sha256(RAG_SCRIPT.read_bytes()).hexdigest()
+    return page(
+        request, "rag.html", stats=store(request).stats(), script_version=script_version
+    )
 
 
 @router.get("/rag/sources/{ident}", include_in_schema=False)

@@ -1044,7 +1044,8 @@ def test_group_article_navigation_and_evidence(page, server, width):
     image = page.locator(".case-screenshot img")
     image.scroll_into_view_if_needed()
     expect(image).to_be_visible()
-    assert image.evaluate("e => e.complete && e.naturalWidth === 1280")
+    expect(image).to_have_js_property("naturalWidth", 1280)
+    expect(image).to_have_js_property("complete", True)
     assert (
         page.get_by_role("region", name="Recorded group checks table")
         .get_by_role("columnheader")

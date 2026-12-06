@@ -52,5 +52,13 @@
     "group app regression suites/redeployment",
     "full assistive-technology audit"
   ],
-  "production_new_article_status": "404 before deployment; do not submit as live until authorized rollout/HTTPS verification"
+  "production_new_article_status": "404 before deployment; do not submit as live until authorized rollout/HTTPS verification",
+  "ci_initial_failure": {
+    "run": "https://github.com/kushalpatel71/my-app-studio/actions/runs/47661653343",
+    "linux": "1 browser failure / 33 passed / 1 skipped; screenshot loaded lazily at320px, immediate evaluate raced image loading",
+    "windows": "PASS",
+    "rag": "PASS",
+    "correction": "Use Playwright retrying expected naturalWidth1280 and completeTrue assertions; same image requirement, no article runtime change",
+    "local_full_rerun": "PASS after test timing correction;166 request passed/6skipped,18contracts passed,34Chromium passed"
+  }
 }

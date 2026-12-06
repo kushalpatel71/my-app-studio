@@ -1,0 +1,56 @@
+{
+  "recorded_at_utc": "2026-12-06T14:29:47.922903+00:00",
+  "scope": "new individual portfolio article checks; no production deployment/group modifications",
+  "portfolio_base": "ded42c94b8bf0ef368828fe6a6c6dbb10767e35e",
+  "group_documentation": "dcde4e19bc1a447f54529f6c20bedf41e5938019",
+  "group_application": "ae9a52eac54e83a0139c080a97e05d131dc0e1d2",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q tests/test_group_article.py",
+      "passed": 6,
+      "failed": 0,
+      "warnings": 1,
+      "scope": "initial targeted cases; included in final full suite too"
+    },
+    {
+      "command": "python3 studio.py check",
+      "exit_code": 0,
+      "black": "PASS",
+      "pylint": "PASS",
+      "request_tests": {
+        "passed": 166,
+        "skipped": 6,
+        "deselected": 34
+      },
+      "cumulative_contracts": {
+        "passed": 18
+      },
+      "chromium": {
+        "passed": 34,
+        "deselected": 172
+      },
+      "warning": "existing FastAPI/Starlette httpx deprecation; six optional real-RAG cases unavailable in ordinary environment"
+    }
+  ],
+  "initial_failure": {
+    "chromium_failed": 3,
+    "chromium_passed": 31,
+    "reason": "new top card duplicated exact Group Content System heading; renamed descriptive top-card heading and preserved all original assertions",
+    "corrected_full_rerun": "PASS"
+  },
+  "link_audit": {
+    "unique_links": 62,
+    "local_status200": 9,
+    "pinned_group_paths": 20,
+    "public_https200": 7
+  },
+  "visual_review": "Codex inspected actual1440px worked-example and390px article-header captures, not student observations",
+  "group_results": "Archived92/4/27/19 isolated and25HTTP/10 hosted/376 docs values; NOT newly executed for this portfolio work",
+  "not_executed": [
+    "production article deployment",
+    "production account mutations/login or provider generation",
+    "group app regression suites/redeployment",
+    "full assistive-technology audit"
+  ],
+  "production_new_article_status": "404 before deployment; do not submit as live until authorized rollout/HTTPS verification"
+}

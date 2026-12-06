@@ -1,0 +1,70 @@
+{
+  "checked_at_utc": "2026-12-06T14:30:51.238634+00:00",
+  "scope": "anonymous GET-only post-local-work status; NOT a deployment or real RAG provider/account transaction check",
+  "personal_routes": [
+    {
+      "path": "/",
+      "status": 200,
+      "curl_exit": 0
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "curl_exit": 0
+    },
+    {
+      "path": "/portfolio",
+      "status": 200,
+      "curl_exit": 0
+    },
+    {
+      "path": "/portfolio/projects/portfolio",
+      "status": 200,
+      "curl_exit": 0
+    },
+    {
+      "path": "/portfolio/projects/rag",
+      "status": 200,
+      "curl_exit": 0
+    },
+    {
+      "path": "/portfolio/projects/group-content-system",
+      "status": 404,
+      "curl_exit": 0
+    },
+    {
+      "path": "/rag",
+      "status": 200,
+      "curl_exit": 0
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "curl_exit": 0
+    },
+    {
+      "path": "/dashboard",
+      "status": 303,
+      "curl_exit": 0
+    },
+    {
+      "path": "/api/admin",
+      "status": 401,
+      "curl_exit": 0
+    }
+  ],
+  "group_public_metadata": [
+    {
+      "path": "/api/briefs/8",
+      "version": 4,
+      "read_only_http": 200
+    },
+    {
+      "path": "/api/sources/NASA-FREEFALL-01",
+      "revision": 1,
+      "read_only_http": 200
+    }
+  ],
+  "new_article_production": "404; merge and explicit deployment authorization still required",
+  "production_write_requests": 0
+}

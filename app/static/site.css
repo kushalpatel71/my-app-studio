@@ -206,3 +206,22 @@ nav a[aria-current="page"] { color: var(--accent); text-decoration: underline; t
   .project-grid, .skills-grid { grid-template-columns: 1fr; }
   .portfolio-section { padding-block: 1.6rem; }
 }
+
+/* Group case study only: preserve existing automotive/portfolio/RAG styles. */
+.group-case section { scroll-margin-top: 1rem; }
+.group-case .case-equation { font-size: clamp(1.05rem, 2vw, 1.35rem); overflow-wrap: anywhere; }
+.group-case .case-table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #52605c; border-radius: .6rem; }
+.group-case .case-table-scroll:focus-visible { outline: 3px solid #b9f45e; outline-offset: 4px; }
+.group-case .case-table { width: 100%; min-width: 32rem; border-collapse: collapse; }
+.group-case .case-table caption { text-align: left; padding: 1rem; font-weight: 700; }
+.group-case .case-table th, .group-case .case-table td { padding: .9rem 1rem; text-align: left; vertical-align: top; border-top: 1px solid #52605c; }
+.group-case .case-table thead { background: #202925; }
+.group-case figure { margin-inline: 0; }
+.group-case figcaption { margin-block: .85rem; color: var(--muted); }
+.group-case .case-screenshot { padding: 1rem; background: #202925; border: 1px solid #52605c; border-radius: 1rem; }
+.group-case .case-screenshot img { display: block; width: 100%; height: auto; max-height: 36rem; object-fit: contain; }
+.group-case .source-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; padding-left: 1.5rem; }
+.group-case .source-flow li { padding: 1rem; background: #202925; border: 1px solid #52605c; border-radius: .6rem; }
+.group-case .source-flow span { display: block; margin-top: .5rem; }
+@media (max-width: 900px) { .group-case .source-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 550px) { .group-case .source-flow { grid-template-columns: 1fr; } }

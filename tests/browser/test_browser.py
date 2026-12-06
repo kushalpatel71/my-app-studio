@@ -441,6 +441,97 @@ def test_review2_public_portfolio_keyboard_and_layout(page, server, width):
     ).to_be_enabled()
 
 
+@pytest.mark.parametrize("width", [1440, 390, 320])
+def test_final_products_demo_navigation(page, server, width):
+    """Reach both public articles and their key evidence with the keyboard."""
+    page.set_viewport_size({"width": width, "height": 900})
+    assert page.goto(server.url + "/portfolio").status == 200
+
+    navigation = page.get_by_role("navigation", name="On this page")
+    entry = navigation.get_by_role("link", name="Final Products", exact=True)
+    entry.focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(server.url + "/portfolio#final-products")
+
+    projects = page.get_by_role("region", name="Individual Final Products")
+    expect(projects.get_by_role("heading", level=2)).to_be_in_viewport()
+    expect(projects).to_contain_text("AI Application / Product Engineering")
+    expect(projects.get_by_role("link", name="GitHub source")).to_have_attribute(
+        "href", "https://github.com/kushalpatel71/my-app-studio"
+    )
+    expect(
+        projects.get_by_role("link", name="Peer review · Issue #13")
+    ).to_have_attribute(
+        "href", "https://github.com/kushalpatel71/my-app-studio/issues/13"
+    )
+    for number in (14, 15, 16):
+        expect(projects.get_by_role("link", name=f"PR #{number}")).to_have_attribute(
+            "href", f"https://github.com/kushalpatel71/my-app-studio/pull/{number}"
+        )
+
+    portfolio_link = projects.get_by_role("link", name="Portfolio + Career Research")
+    portfolio_link.focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(server.url + "/portfolio/projects/portfolio")
+    expect(page.get_by_role("heading", level=1)).to_have_text(
+        "Portfolio + Career Research"
+    )
+    for label, url in (
+        (
+            "Original GovWell posting",
+            "https://jobs.ashbyhq.com/GovWell/7c4cff34-bd8d-41d7-a54b-8f9ee0d96ac3/",
+        ),
+        (
+            "Original Palantir posting",
+            "https://jobs.lever.co/palantir/2e6b0ac8-83e9-4be5-a3aa-cf319f751728",
+        ),
+        (
+            "Read the published free-fall guide",
+            "https://physics.192.81.212.73.sslip.io/guides/8",
+        ),
+        (
+            "Portfolio peer retry",
+            "https://github.com/kushalpatel71/my-app-studio/blob/536912545fc7b5c9826567c8b5dbf422235cc163/docs/review1/README.md#portfolio-peer-walkthrough-and-evidence",
+        ),
+    ):
+        expect(page.get_by_role("link", name=label, exact=True)).to_have_attribute(
+            "href", url
+        )
+
+    back = page.get_by_role("link", name="Back to portfolio", exact=True)
+    back.focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(server.url + "/portfolio")
+
+    rag_link = projects.get_by_role("link", name="RAG App + Technical Research")
+    rag_link.focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(server.url + "/portfolio/projects/rag")
+    expect(page.get_by_role("heading", name="Two classroom questions")).to_be_visible()
+    for label, passage in (
+        ("Open Site navigation · passage 2", "CBP-S01-v1-40f3df8f794e-2"),
+        (
+            "Open Assistant scope and provenance · passage 3",
+            "CBP-S05-v1-9a017135492c-3",
+        ),
+    ):
+        expect(page.get_by_role("link", name=label, exact=True)).to_have_attribute(
+            "href", f"https://carbuilders.192.81.212.73.sslip.io/rag/sources/{passage}"
+        )
+    expect(page.get_by_role("link", name="Final peer evidence")).to_have_attribute(
+        "href",
+        "https://github.com/kushalpatel71/my-app-studio/blob/536912545fc7b5c9826567c8b5dbf422235cc163/docs/review1/README.md#final-rag-peer-follow-up",
+    )
+
+    assistant = page.get_by_role("link", name="Open the assistant", exact=True)
+    assistant.focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(server.url + "/rag")
+    expect(
+        page.get_by_role("heading", name="Knowledge Assistant", exact=True)
+    ).to_be_visible()
+
+
 def test_review2_chat_error_state(page, server):
     """UI-only failed-network fixture; not a provider or RAG success claim."""
     page.goto(server.url + "/rag")
@@ -852,7 +943,12 @@ def test_review3_accessibility_and_links(page, server, width):
         ),
     )
     page.set_viewport_size({"width": width, "height": 900})
-    for path in ["/portfolio", "/portfolio/projects/rag", "/rag"]:
+    for path in [
+        "/portfolio",
+        "/portfolio/projects/portfolio",
+        "/portfolio/projects/rag",
+        "/rag",
+    ]:
         assert page.goto(server.url + path).status == 200
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert page.locator("main h1").count() == 1

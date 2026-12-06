@@ -215,3 +215,15 @@ APP-001 status reported evidence ready for instructor review; the repository rem
 
 The instructor's reference branches show possible implementations. They do not
 establish this repository's completion or the learner's own reasoning.
+
+## Final Product — dedicated Group Content System article
+
+Owner-requested scope: add public `/portfolio/projects/group-content-system`, titled “Physics Study-Guide Content System — Evidence-First Learning”, to the existing portfolio; keep all three final articles easy to find and retain Car Builders/RAG/accounts/roles. Reuse existing Jinja/design patterns, with an11-section evidence-backed case study, real archived public screenshot, inspectable source/publication workflow, honest retrieval/test/peer/contribution limits and prominent Read group case study navigation. [Issue18](https://github.com/kushalpatel71/my-app-studio/issues/18).
+
+Group documentation pin dcde4e19bc1a447f54529f6c20bedf41e5938019; deployed group app ae9a52eac54e83a0139c080a97e05d131dc0e1d2. Group runtime/repository/deployment are frozen and not edited. NASA source revision1, guide8/version4, author Kushal and reviewer/publisher Shiv are recorded facts; no new personal execution or human observations are invented. Codex assists article implementation/automated checks under Kushal’s direction. LEARNING excerpts and prior lesson evidence are unchanged.
+
+Implementation is local only until actual checks, owner manual merge and separate explicit personal-service deployment authorization. No group-member reviews requested unless mandatory repository policy requires them. Production new-article URL remains404 at baseline; existing two articles, portfolio/RAG/home/login return200, anonymous dashboard303/admin API401 in the read-only baseline. No provider request, production account/database write or server change performed. New article regression results and actual CI/PR links will be recorded after execution; archived group92/4/27/19 and25HTTP/10 hosted checks are not new portfolio test runs.
+
+Actual new portfolio checks: `python3 studio.py check` passed Black/Pylint,166 request cases (6 optional real-RAG skipped),18 cumulative contracts and34 real Chromium cases. The initial full run’s3 duplicate-heading browser failures and corrected rerun are retained in [article check evidence](docs/portfolio/group-content-system-evidence/checks.json). New article-specific6 request cases and5 browser cases are included. Nine local links,20 pinned group paths and7 public HTTPS targets passed; source screenshot and mobile/desktop renders inspected by Codex. Existing RAG/account boundaries were exercised locally; no new production generation/account action was run. Student personal browser observations are not invented or newly recorded in LEARNING.
+
+The actual implementation PR and CI are recorded in [Issue18](https://github.com/kushalpatel71/my-app-studio/issues/18) after creation. Owner manual merge and separate explicit deployment authorization remain required. The article’s final stable URL is `https://carbuilders.192.81.212.73.sslip.io/portfolio/projects/group-content-system`; it is not deployed by these local results.

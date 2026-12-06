@@ -62,6 +62,12 @@ def portfolio_case_study(request: Request):
     return page(request, "portfolio_case.html")
 
 
+@router.get("/portfolio/projects/group-content-system", include_in_schema=False)
+def group_content_case_study(request: Request):
+    """Present the verified team system without changing its frozen runtime."""
+    return page(request, "group_content_case.html")
+
+
 @router.get("/portfolio/projects/rag", include_in_schema=False)
 def case_study(request: Request):
     """Expose implementation decisions and honest operational status."""

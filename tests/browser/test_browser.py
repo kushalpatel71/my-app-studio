@@ -1015,3 +1015,90 @@ def test_review3_accessibility_and_links(page, server, width):
                 full_page=True,
             )
     assert errors == []
+
+
+@pytest.mark.parametrize("width", [1440, 768, 390, 320])
+def test_group_article_navigation_and_evidence(page, server, width):
+    """All three articles stay discoverable; the new article is usable narrowly."""
+    page.set_viewport_size({"width": width, "height": 900})
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    assert page.goto(server.url + "/portfolio").status == 200
+    final = page.get_by_role("region", name="Individual Final Products")
+    for title in [
+        "Portfolio + Career Research",
+        "RAG App + Technical Research",
+        "Group Content System — Physics Study Guide",
+    ]:
+        expect(final.get_by_role("link", name=title, exact=True)).to_be_visible()
+    link = final.get_by_role("link", name="Read group case study", exact=True)
+    link.focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(server.url + "/portfolio/projects/group-content-system")
+    expect(page.get_by_role("heading", level=1)).to_have_text(
+        "Physics Study-Guide Content System — Evidence-First Learning"
+    )
+    assert page.locator("main h2").count() == 11
+    assert page.locator(".source-flow li").count() == 8
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    image = page.locator(".case-screenshot img")
+    image.scroll_into_view_if_needed()
+    expect(image).to_be_visible()
+    expect(image).to_have_js_property("naturalWidth", 1280)
+    expect(image).to_have_js_property("complete", True)
+    assert (
+        page.get_by_role("region", name="Recorded group checks table")
+        .get_by_role("columnheader")
+        .count()
+        == 3
+    )
+    nav = page.get_by_role("navigation", name="In this case study")
+    nav.get_by_role("link", name="Worked example").focus()
+    page.keyboard.press("Enter")
+    expect(page).to_have_url(re.compile(r"#output$"))
+    expect(
+        page.get_by_role("heading", name="2. A useful output: two seconds of free fall")
+    ).to_be_in_viewport()
+    expect(
+        page.get_by_role("link", name="Read a published study guide", exact=True)
+    ).to_have_attribute("href", "https://physics.192.81.212.73.sslip.io/guides/8")
+    assert page.locator("main a[href*='/issues/17']").count() == 1
+    assert errors == []
+    if width in [1440, 390]:
+        directory = ROOT / "test-results"
+        directory.mkdir(exist_ok=True)
+        page.screenshot(path=str(directory / f"group-case-output-{width}.png"))
+        page.goto(server.url + "/portfolio/projects/group-content-system")
+        page.screenshot(path=str(directory / f"group-case-header-{width}.png"))
+    page.get_by_role("link", name="← Back to portfolio", exact=True).click()
+    expect(page).to_have_url(server.url + "/portfolio")
+
+
+def test_group_article_without_javascript(browser, server):
+    """The individual article itself is ordinary public HTML, not a JS shell."""
+    context = browser.new_context(
+        java_script_enabled=False, viewport={"width": 390, "height": 844}
+    )
+    try:
+        page = context.new_page()
+        assert (
+            page.goto(server.url + "/portfolio/projects/group-content-system").status
+            == 200
+        )
+        expect(page.get_by_role("heading", level=1)).to_be_visible()
+        nav = page.get_by_role("navigation", name="In this case study")
+        nav.get_by_role("link", name="Source trail").click()
+        expect(page).to_have_url(re.compile(r"#provenance$"))
+        expect(
+            page.get_by_role(
+                "heading", name="3. Follow one source to the finished guide"
+            )
+        ).to_be_in_viewport()
+        expect(
+            page.get_by_role("link", name="Inspect the internal source", exact=True)
+        ).to_have_attribute(
+            "href", "https://physics.192.81.212.73.sslip.io/sources/NASA-FREEFALL-01"
+        )
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    finally:
+        context.close()

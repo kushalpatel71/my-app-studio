@@ -1,0 +1,11 @@
+{
+  "existing_router_function_class_definitions_unchanged": 12,
+  "only_added_function": "group_content_case_study",
+  "group_worktree_files_written": false,
+  "rag_generation_auth_database_dependency_deploy_files_unchanged": true,
+  "screenshot_source_sha256": "410d7e4dd36a6c3493f2030ae9320aec0e5eff086fc484ee41e81b7be94ab848",
+  "screenshot_pixels": [
+    1280,
+    1924
+  ]
+}

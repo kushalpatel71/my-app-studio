@@ -1,0 +1,185 @@
+{
+  "scope": "new portfolio article link/read checks; anonymous read-only external requests and isolated local DB; no deployment/group modifications",
+  "article_status": 200,
+  "unique_links": 62,
+  "local_links": [
+    {
+      "url": "/",
+      "status": 200
+    },
+    {
+      "url": "/about",
+      "status": 200
+    },
+    {
+      "url": "/builds",
+      "status": 200
+    },
+    {
+      "url": "/login",
+      "status": 200
+    },
+    {
+      "url": "/portfolio",
+      "status": 200
+    },
+    {
+      "url": "/portfolio#final-products",
+      "status": 200
+    },
+    {
+      "url": "/rag",
+      "status": 200
+    },
+    {
+      "url": "/signup",
+      "status": 200
+    },
+    {
+      "url": "/static/group-content-system-guide.png",
+      "status": 200
+    }
+  ],
+  "pinned_group_paths": [
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/amman-database-review.md",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/final-acceptance/documentation-validation.json",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/final-production-rollout/database-integrity-sanitized.json",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/final-production-rollout/hosted-browser.txt",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/final-production-rollout/hosted-http.json",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/final-production-rollout/service-preservation.json",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/retry-followup/api-after.json",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/retry-followup/backend-after.txt",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/retry-followup/browser-after.txt",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/retry-followup/client-after.txt",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/review-followup/backend-tests.txt",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/improve-evidence/review-followup/oversized-before.txt",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/release-verification/publication.json",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/review-evidence/followup/protocol.json",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/main/docs/group-plan.md#build",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/main/docs/group-plan.md#checked-release",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/main/docs/group-plan.md#improve",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/blob/main/docs/improve-demo.md",
+      "object_type": "blob",
+      "exists_at_pin": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/tree/backup/amman-experiment-before-reconciliation-20261201",
+      "object_type": "preserved branch",
+      "exists_at_recorded_remote_ref": true
+    },
+    {
+      "url": "https://github.com/kushalpatel71/is373-group-content-system/tree/dcde4e19bc1a447f54529f6c20bedf41e5938019/docs/checked-release-evidence/final-run/retrieval/",
+      "object_type": "tree",
+      "exists_at_pin": true
+    }
+  ],
+  "public_external_gets": [
+    {
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/3-5-free-fall",
+      "status": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://physics.192.81.212.73.sslip.io",
+      "status": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://physics.192.81.212.73.sslip.io/guides/8",
+      "status": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://physics.192.81.212.73.sslip.io/sources",
+      "status": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://physics.192.81.212.73.sslip.io/sources/NASA-FREEFALL-01",
+      "status": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "status": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/motion-of-free-falling-object/",
+      "status": "200",
+      "curl_exit": 0
+    }
+  ],
+  "screenshot_sha256": "410d7e4dd36a6c3493f2030ae9320aec0e5eff086fc484ee41e81b7be94ab848",
+  "screenshot_source": "group repo dcde4e1 docs/improve-evidence/final-production-rollout/hosted-guide8-nojs.png; Dec5 automated public capture, not peer screenshot",
+  "checker_limitations": "Initial helper treated slash-containing branch name as a file ref; corrected branch parsing, no article URL change required. Encoded branch-specific GitHub connector endpoint rejected; branch listing used separately."
+}
